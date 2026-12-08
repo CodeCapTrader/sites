@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Privacy Policy · LoanSnug</title>
-<meta name="description" content="Privacy Policy for the LoanSnug app. Documents stay on your iPhone or iPad. English, Vietnamese and Indonesian. The English text controls.">
+<meta name="description" content="Privacy Policy for the LoanSnug app. Documents stay on your iPhone or iPad. English, Vietnamese, Indonesian, Thai, Arabic, Mexican Spanish and Brazilian Portuguese. The English text controls.">
 <link rel="canonical" href="">
 <script>
 (function () {
@@ -14,23 +14,32 @@
   var titles = {
     en: "Privacy Policy · LoanSnug",
     vi: "Chính sách quyền riêng tư · LoanSnug",
-    id: "Kebijakan Privasi · LoanSnug"
+    id: "Kebijakan Privasi · LoanSnug",
+    th: "นโยบายความเป็นส่วนตัว · LoanSnug",
+    ar: "سياسة الخصوصية · LoanSnug",
+    es: "Política de privacidad · LoanSnug",
+    pt: "Política de Privacidade · LoanSnug"
   };
-  if (forced === "vi" || forced === "id" || forced === "en") {
+  var supported = ["en", "vi", "id", "th", "ar", "es", "pt"];
+  var langTags = { es: "es-MX", pt: "pt-BR" };
+  if (supported.indexOf(forced) !== -1) {
     lang = forced;
   } else {
     try {
       var q = new URLSearchParams(location.search).get("lang");
       var saved = localStorage.getItem("loansnug-legal-lang");
       var nav = (navigator.language || "").toLowerCase();
-      if (q === "vi" || q === "id" || q === "en") lang = q;
-      else if (saved === "vi" || saved === "id" || saved === "en") lang = saved;
-      else if (nav.indexOf("vi") === 0) lang = "vi";
-      else if (nav.indexOf("id") === 0) lang = "id";
+      if (supported.indexOf(q) !== -1) lang = q;
+      else if (supported.indexOf(saved) !== -1) lang = saved;
+      else {
+        for (var i = 1; i < supported.length; i++) {
+          if (nav.indexOf(supported[i]) === 0) { lang = supported[i]; break; }
+        }
+      }
     } catch (e) {}
   }
   document.documentElement.setAttribute("data-current", lang);
-  document.documentElement.lang = lang;
+  document.documentElement.lang = langTags[lang] || lang;
   document.title = titles[lang] || titles.en;
 })();
 </script>
@@ -77,10 +86,51 @@
   a:hover { text-decoration: underline; }
   html[data-current="en"] [data-lang="vi"],
   html[data-current="en"] [data-lang="id"],
+  html[data-current="en"] [data-lang="th"],
+  html[data-current="en"] [data-lang="ar"],
+  html[data-current="en"] [data-lang="es"],
+  html[data-current="en"] [data-lang="pt"],
   html[data-current="vi"] [data-lang="en"],
   html[data-current="vi"] [data-lang="id"],
+  html[data-current="vi"] [data-lang="th"],
+  html[data-current="vi"] [data-lang="ar"],
+  html[data-current="vi"] [data-lang="es"],
+  html[data-current="vi"] [data-lang="pt"],
   html[data-current="id"] [data-lang="en"],
-  html[data-current="id"] [data-lang="vi"] { display: none; }
+  html[data-current="id"] [data-lang="vi"],
+  html[data-current="id"] [data-lang="th"],
+  html[data-current="id"] [data-lang="ar"],
+  html[data-current="id"] [data-lang="es"],
+  html[data-current="id"] [data-lang="pt"],
+  html[data-current="th"] [data-lang="en"],
+  html[data-current="th"] [data-lang="vi"],
+  html[data-current="th"] [data-lang="id"],
+  html[data-current="th"] [data-lang="ar"],
+  html[data-current="th"] [data-lang="es"],
+  html[data-current="th"] [data-lang="pt"],
+  html[data-current="ar"] [data-lang="en"],
+  html[data-current="ar"] [data-lang="vi"],
+  html[data-current="ar"] [data-lang="id"],
+  html[data-current="ar"] [data-lang="th"],
+  html[data-current="ar"] [data-lang="es"],
+  html[data-current="ar"] [data-lang="pt"],
+  html[data-current="es"] [data-lang="en"],
+  html[data-current="es"] [data-lang="vi"],
+  html[data-current="es"] [data-lang="id"],
+  html[data-current="es"] [data-lang="th"],
+  html[data-current="es"] [data-lang="ar"],
+  html[data-current="es"] [data-lang="pt"],
+  html[data-current="pt"] [data-lang="en"],
+  html[data-current="pt"] [data-lang="vi"],
+  html[data-current="pt"] [data-lang="id"],
+  html[data-current="pt"] [data-lang="th"],
+  html[data-current="pt"] [data-lang="ar"],
+  html[data-current="pt"] [data-lang="es"] { display: none; }
+  [dir="rtl"] { text-align: right; }
+  [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+  [dir="rtl"] ul, [dir="rtl"] ol { padding-left: 0; padding-right: 1.2em; }
+  [dir="rtl"] nav.toc ol { padding-right: 0; }
+  [dir="rtl"] .summary, [dir="rtl"] .callout { text-align: right; }
   .wrap { width: min(680px, calc(100% - 32px)); margin: 0 auto; }
   header.top {
     position: sticky;
@@ -96,7 +146,7 @@
   .brand { display: flex; flex-direction: column; gap: 1px; text-decoration: none; color: inherit; min-width: 0; }
   .brand strong { font-size: 17px; font-weight: 600; letter-spacing: -0.03em; }
   .brand span { color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; }
-  .langs { display: flex; padding: 2px; background: var(--chip); border-radius: 9px; }
+  .langs { display: flex; flex-wrap: wrap; padding: 2px; background: var(--chip); border-radius: 9px; }
   .langs button {
     border: 0; background: transparent; color: var(--ink);
     font: 500 13px/1.1 var(--sans); letter-spacing: -0.01em;
@@ -189,11 +239,19 @@
       <span data-lang="en">Privacy Policy</span>
       <span data-lang="vi">Chính sách quyền riêng tư</span>
       <span data-lang="id">Kebijakan Privasi</span>
+      <span data-lang="th">นโยบายความเป็นส่วนตัว</span>
+      <span data-lang="ar">سياسة الخصوصية</span>
+      <span data-lang="es">Política de privacidad</span>
+      <span data-lang="pt">Política de Privacidade</span>
     </a>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">English</button>
       <button type="button" data-set-lang="vi" aria-pressed="false">Tiếng Việt</button>
       <button type="button" data-set-lang="id" aria-pressed="false">Bahasa Indonesia</button>
+      <button type="button" data-set-lang="th" aria-pressed="false">ไทย</button>
+      <button type="button" data-set-lang="ar" aria-pressed="false">العربية</button>
+      <button type="button" data-set-lang="es" aria-pressed="false">Español (México)</button>
+      <button type="button" data-set-lang="pt" aria-pressed="false">Português (Brasil)</button>
     </div>
   </div>
 </header>
@@ -407,7 +465,7 @@
   <p>Google and Apple may process advertising data, purchase data, and device backups in the United States and other countries. Their safeguards can include adequacy decisions, standard contractual clauses, the UK International Data Transfer Addendum, and similar tools they offer. Their privacy policies, linked above and at <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple’s Privacy Policy</a>, describe those transfers. A message sent to <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> is handled by Google, which provides that mailbox, and may be stored outside your country. This policy does not state that a transfer assessment or filing has been completed for every country where the app can be installed. Where your law requires separate consent before advertising data leaves your country, refuse tracking and ads consent. LoanSnug Pro does not request ads, so it does not start that transfer.</p>
 
   <h2 id="en-page">20. This web page</h2>
-  <p>This page does not show ads and does not use an analytics tool. It does not set a tracking cookie. If you switch language, the page stores <code>en</code>, <code>vi</code> or <code>id</code> in local storage on your device so it can open in that language next time. That value records only the language choice. It is the only thing this page stores. Blocking local storage does not block the page; each language will simply be available without a saved choice.</p>
+  <p>This page does not show ads and does not use an analytics tool. It does not set a tracking cookie. If you switch language, the page stores <code>en</code>, <code>vi</code>, <code>id</code>, <code>th</code>, <code>ar</code>, <code>es</code> or <code>pt</code> in local storage on your device so it can open in that language next time. That value records only the language choice. It is the only thing this page stores. Blocking local storage does not block the page; each language will simply be available without a saved choice.</p>
 
   <h2 id="en-changes">21. Changes</h2>
   <p>If we change this policy, we will update the date at the top and post the new version at this address. Because there is no account, we cannot email every user. The app’s Privacy screen links to this page when a link is configured. Where a new use needs consent, we will ask before that use. Where a law requires notice before a change takes effect, the new date will give that notice.</p>
@@ -625,7 +683,7 @@
   <p>Google và Apple có thể xử lý dữ liệu quảng cáo, dữ liệu mua hàng và bản sao lưu thiết bị tại Hoa Kỳ và các quốc gia khác. Biện pháp bảo vệ của họ có thể gồm quyết định tương thích, điều khoản hợp đồng tiêu chuẩn, Phụ lục chuyển dữ liệu quốc tế của Vương quốc Anh, và công cụ tương tự mà họ cung cấp. Chính sách quyền riêng tư của họ, được liên kết ở trên và tại <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Chính sách quyền riêng tư của Apple</a>, mô tả các việc chuyển đó. Thư gửi tới <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> do Google xử lý, vì Google cung cấp hộp thư đó, và có thể được lưu bên ngoài quốc gia của bạn. Chính sách này không tuyên bố rằng một đánh giá hoặc hồ sơ chuyển dữ liệu đã được hoàn tất cho mọi quốc gia nơi ứng dụng có thể được cài. Ở nơi luật của bạn yêu cầu sự đồng ý riêng trước khi dữ liệu quảng cáo rời quốc gia của bạn, hãy từ chối theo dõi và sự đồng ý quảng cáo. LoanSnug Pro không yêu cầu quảng cáo, nên không bắt đầu việc chuyển đó.</p>
 
   <h2 id="vi-page">20. Trang web này</h2>
-  <p>Trang này không hiển thị quảng cáo và không dùng công cụ phân tích. Trang không đặt cookie theo dõi. Nếu bạn đổi ngôn ngữ, trang lưu <code>en</code>, <code>vi</code> hoặc <code>id</code> trong bộ nhớ cục bộ của thiết bị để lần sau mở đúng ngôn ngữ. Giá trị đó chỉ ghi lựa chọn ngôn ngữ. Đó là thứ duy nhất trang này lưu. Chặn bộ nhớ cục bộ không chặn trang; mỗi ngôn ngữ vẫn dùng được, chỉ là không nhớ lựa chọn.</p>
+  <p>Trang này không hiển thị quảng cáo và không dùng công cụ phân tích. Trang không đặt cookie theo dõi. Nếu bạn đổi ngôn ngữ, trang lưu <code>en</code>, <code>vi</code>, <code>id</code>, <code>th</code>, <code>ar</code>, <code>es</code> hoặc <code>pt</code> trong bộ nhớ cục bộ của thiết bị để lần sau mở đúng ngôn ngữ. Giá trị đó chỉ ghi lựa chọn ngôn ngữ. Đó là thứ duy nhất trang này lưu. Chặn bộ nhớ cục bộ không chặn trang; mỗi ngôn ngữ vẫn dùng được, chỉ là không nhớ lựa chọn.</p>
 
   <h2 id="vi-changes">21. Thay đổi</h2>
   <p>Nếu chúng tôi đổi chính sách này, chúng tôi sẽ cập nhật ngày ở đầu trang và đăng bản mới tại địa chỉ này. Vì không có tài khoản, chúng tôi không thể email cho mọi người dùng. Màn hình Quyền riêng tư của ứng dụng liên kết tới trang này khi liên kết đã được cấu hình. Ở nơi một việc dùng mới cần sự đồng ý, chúng tôi sẽ hỏi trước khi dùng. Ở nơi luật yêu cầu thông báo trước khi thay đổi có hiệu lực, ngày mới sẽ là thông báo đó.</p>
@@ -843,7 +901,7 @@
   <p>Google dan Apple dapat memproses data iklan, data pembelian, dan cadangan perangkat di Amerika Serikat dan negara lain. Perlindungan mereka dapat mencakup keputusan kecukupan, klausul kontrak standar, UK International Data Transfer Addendum, dan alat serupa yang mereka tawarkan. Kebijakan privasi mereka, yang ditautkan di atas dan di <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Kebijakan Privasi Apple</a>, menjelaskan transfer itu. Pesan yang dikirim ke <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> ditangani oleh Google, yang menyediakan kotak surat itu, dan dapat disimpan di luar negara Anda. Kebijakan ini tidak menyatakan bahwa penilaian atau pendaftaran transfer telah selesai untuk setiap negara tempat aplikasi dapat dipasang. Jika hukum Anda mewajibkan persetujuan terpisah sebelum data iklan meninggalkan negara Anda, tolak pelacakan dan persetujuan iklan. LoanSnug Pro tidak meminta iklan, jadi tidak memulai transfer itu.</p>
 
   <h2 id="id-page">20. Halaman web ini</h2>
-  <p>Halaman ini tidak menampilkan iklan dan tidak memakai alat analitik. Halaman ini tidak memasang cookie pelacakan. Jika Anda mengganti bahasa, halaman menyimpan <code>en</code>, <code>vi</code>, atau <code>id</code> di penyimpanan lokal perangkat agar lain kali terbuka dalam bahasa itu. Nilai itu hanya mencatat pilihan bahasa. Itu satu-satunya hal yang disimpan halaman ini. Memblokir penyimpanan lokal tidak memblokir halaman; setiap bahasa tetap tersedia, hanya tanpa pilihan yang tersimpan.</p>
+  <p>Halaman ini tidak menampilkan iklan dan tidak memakai alat analitik. Halaman ini tidak memasang cookie pelacakan. Jika Anda mengganti bahasa, halaman menyimpan <code>en</code>, <code>vi</code>, <code>id</code>, <code>th</code>, <code>ar</code>, <code>es</code>, atau <code>pt</code> di penyimpanan lokal perangkat agar lain kali terbuka dalam bahasa itu. Nilai itu hanya mencatat pilihan bahasa. Itu satu-satunya hal yang disimpan halaman ini. Memblokir penyimpanan lokal tidak memblokir halaman; setiap bahasa tetap tersedia, hanya tanpa pilihan yang tersimpan.</p>
 
   <h2 id="id-changes">21. Perubahan</h2>
   <p>Jika kami mengubah kebijakan ini, kami akan memperbarui tanggal di bagian atas dan menayangkan versi baru di alamat ini. Karena tidak ada akun, kami tidak dapat mengirim email kepada setiap pengguna. Layar Privasi di aplikasi menaut ke halaman ini jika tautan sudah diatur. Jika pemakaian baru memerlukan persetujuan, kami akan meminta persetujuan sebelum pemakaian itu. Jika hukum mewajibkan pemberitahuan sebelum perubahan berlaku, tanggal yang baru menjadi pemberitahuan itu.</p>
@@ -852,6 +910,879 @@
   <p>Kirim email ke <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Jelaskan hak yang ingin Anda pakai dan negara tempat Anda tinggal. Alamat pos, jika halaman App Store menampilkannya untuk penjual ini, juga dapat dipakai. Anda juga dapat mengadu kepada otoritas yang disebutkan untuk wilayah Anda dalam kebijakan ini, dan dapat mengajukan tuntutan jika hukum mengizinkan, termasuk pengadilan di tempat tinggal Anda jika hukum konsumen memberi hak itu.</p>
   <p>Ketentuan Penggunaan menjelaskan lisensi, pembelian, dan batas tentang apa yang merupakan aplikasi ini. Ketentuan itu tidak mengurangi hak yang diberikan kebijakan ini kepada Anda berdasarkan hukum privasi yang wajib.</p>
 </div>
+
+<div data-lang="th">
+  <p class="meta">มีผลบังคับใช้ 15 พฤศจิกายน 2026 · อัปเดตล่าสุด 15 พฤศจิกายน 2026</p>
+  <h1>นโยบายความเป็นส่วนตัว</h1>
+  <div class="callout"><p><strong>คำแปล</strong> ฉบับภาษาไทยนี้จัดทำขึ้นเพื่อให้คุณอ่านได้ง่ายขึ้น หากการตีความแตกต่างจากข้อความภาษาอังกฤษ ให้ถือตามข้อความภาษาอังกฤษ หากกฎหมายบังคับในที่ที่คุณอาศัยอยู่กำหนดให้ได้ผลลัพธ์ที่แตกต่างออกไป กฎหมายนั้นยังคงมีผลใช้บังคับกับคุณ</p></div>
+  <p>นโยบายนี้อธิบายว่าแอป LoanSnug สำหรับ iPhone และ iPad จัดการข้อมูลอย่างไร นโยบายนี้เขียนขึ้นสำหรับผู้คนในทุกที่ที่มีการเสนอแอปนี้ หากกฎหมายในที่ที่คุณอาศัยอยู่ให้การคุ้มครองที่เข้มงวดกว่า การคุ้มครองที่เข้มงวดกว่านั้นจะใช้กับคุณ</p>
+  <p>“LoanSnug”, “เรา” และ “ของเรา” หมายถึง miao Yu ซึ่งเป็นนักพัฒนาบุคคลธรรมดาผู้เสนอ LoanSnug “คุณ” หมายถึงผู้ที่ใช้แอป ข้อความภาษาอังกฤษเป็นฉบับที่ใช้บังคับของนโยบายนี้ ภาษาอื่นใดเป็นเพียงคำแปลเพื่อให้นโยบายอ่านง่ายขึ้น หากคำแปลแตกต่างจากข้อความภาษาอังกฤษ ให้ถือตามข้อความภาษาอังกฤษ หากกฎหมายบังคับในที่ที่คุณอาศัยอยู่กำหนดให้ได้ผลลัพธ์ที่แตกต่างออกไป กฎหมายนั้นยังคงมีผลใช้บังคับกับคุณ</p>
+
+  <div class="summary">
+    <article><h3>ไฟล์ของคุณอยู่ในอุปกรณ์ของคุณ</h3><p>LoanSnug ไม่มีบัญชีผู้ใช้และไม่มีเซิร์ฟเวอร์ของตนเอง เราไม่อัปโหลดเอกสารของคุณ และเราไม่ได้รับไฟล์ของคุณหรือสิ่งที่อยู่ในไฟล์</p></article>
+    <article><h3>การตรวจสอบทำงานบนอุปกรณ์</h3><p>การรู้จำข้อความ การอ่านวันที่ และการตรวจสอบคุณภาพไฟล์ทำงานบน iPhone หรือ iPad ของคุณ ตัวข้อความที่รู้จำได้จะไม่ถูกบันทึก</p></article>
+    <article><h3>โฆษณาแยกจากเอกสารของคุณ</h3><p>เวอร์ชันฟรีแสดงโฆษณาจาก Google AdMob เราไม่ให้เอกสารของคุณหรือรายละเอียดที่อ่านได้จากเอกสารแก่ Google LoanSnug Pro ลบโฆษณาออก</p></article>
+    <article><h3>คุณลบได้</h3><p>ลบเอกสารหนึ่งฉบับหรือทั้งหมดได้ในที่เก็บข้อมูล การลบแอปจะลบข้อมูลของแอปออกจากอุปกรณ์นั้น</p></article>
+  </div>
+
+  <nav class="toc card" aria-label="สารบัญ">
+    <strong>สารบัญ</strong>
+    <ol>
+      <li><a href="#th-who">เราคือใคร</a></li>
+      <li><a href="#th-scope">นโยบายนี้ครอบคลุมอะไร</a></li>
+      <li><a href="#th-app">แอปทำอะไร</a></li>
+      <li><a href="#th-ondevice">ข้อมูลที่อยู่ในอุปกรณ์ของคุณ</a></li>
+      <li><a href="#th-leaves">เมื่อใดที่ข้อมูลอาจออกจากอุปกรณ์ของคุณ</a></li>
+      <li><a href="#th-ads">การโฆษณา การติดตาม และความยินยอม</a></li>
+      <li><a href="#th-permissions">สิทธิ์ของอุปกรณ์</a></li>
+      <li><a href="#th-bases">วัตถุประสงค์และฐานทางกฎหมาย</a></li>
+      <li><a href="#th-sensitive">ข้อมูลที่ละเอียดอ่อน</a></li>
+      <li><a href="#th-retention">เก็บไว้นานเท่าใด และวิธีลบ</a></li>
+      <li><a href="#th-security">ความปลอดภัย</a></li>
+      <li><a href="#th-rights">ทางเลือกและสิทธิของคุณ</a></li>
+      <li><a href="#th-us">สหรัฐอเมริกา</a></li>
+      <li><a href="#th-eu">เขตเศรษฐกิจยุโรป สหราชอาณาจักร และสวิตเซอร์แลนด์</a></li>
+      <li><a href="#th-vn">เวียดนาม</a></li>
+      <li><a href="#th-indonesia">อินโดนีเซีย</a></li>
+      <li><a href="#th-other">ภูมิภาคอื่น</a></li>
+      <li><a href="#th-children">เด็ก</a></li>
+      <li><a href="#th-transfers">การโอนข้อมูลระหว่างประเทศ</a></li>
+      <li><a href="#th-page">หน้าเว็บนี้</a></li>
+      <li><a href="#th-changes">การเปลี่ยนแปลง</a></li>
+      <li><a href="#th-contact">การติดต่อและการร้องเรียน</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="th-who">1. เราคือใคร</h2>
+  <table>
+    <tr><th>ผู้ดำเนินการ</th><td>miao Yu นักพัฒนาบุคคลธรรมดา และผู้ขาย LoanSnug</td></tr>
+    <tr><th>แอป</th><td>LoanSnug สำหรับ iPhone และ iPad (Apple bundle ID <code>com.yumiao.LoanSnug</code>)</td></tr>
+    <tr><th>อีเมล</th><td><a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> ที่อยู่นี้เป็นส่วนหนึ่งของนโยบายนี้ กล่องจดหมายนี้ให้บริการโดย Google</td></tr>
+    <tr><th>ที่อยู่ไปรษณีย์</th><td>ที่อยู่ไปรษณีย์ที่แสดงสำหรับผู้ขายรายนี้ในหน้าแอปบน Apple App Store หากหน้านั้นแสดงที่อยู่ไว้ ที่อยู่นั้น เมื่อมีการแสดง เป็นส่วนหนึ่งของนโยบายนี้ หน้านี้ไม่ได้ระบุที่อยู่อื่น</td></tr>
+    <tr><th>ข้อกำหนดที่เกี่ยวข้อง</th><td>ข้อกำหนดการใช้งาน ข้อความเดียวกันอยู่ในแอปที่ การตั้งค่า → ความเป็นส่วนตัวและความปลอดภัย → ข้อกำหนดการใช้งาน</td></tr>
+  </table>
+  <p>สำหรับผู้ที่อยู่ในเขตเศรษฐกิจยุโรป สหราชอาณาจักร หรือสวิตเซอร์แลนด์ ผู้ดำเนินการเป็นผู้ควบคุมข้อมูลส่วนบุคคลใดๆ ที่ได้รับจริง เช่น อีเมลที่คุณส่งถึงเรา หน้านี้ไม่ได้ระบุชื่อตัวแทนในเขตเศรษฐกิจยุโรป สหราชอาณาจักร หรือสวิตเซอร์แลนด์ และไม่ได้ระบุชื่อเจ้าหน้าที่คุ้มครองข้อมูล หากกฎหมายกำหนดให้ต้องแต่งตั้งรายใดรายหนึ่งก่อนที่จะเสนอแอปแก่ผู้คนที่นั่น miao Yu จะดำเนินการแต่งตั้ง หรือหยุดเสนอแอปที่นั่น จนกว่าจะมีการระบุการแต่งตั้งไว้ในข้อ 1 ให้ส่งอีเมลถึง <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> สำหรับข้อมูลโฆษณา Google เป็นผู้ควบคุมข้อมูลอิสระ สำหรับการชำระเงินและการสำรองข้อมูลอุปกรณ์ Apple เป็นผู้ควบคุมข้อมูลอิสระ บุคคลที่อาจได้รับข้อมูลส่วนบุคคล ได้แก่ Google ซึ่งให้บริการกล่องจดหมายสำหรับการสนับสนุน หากคุณเขียนถึง <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>; Apple สำหรับการซื้อ ระบบปฏิบัติการ และการสำรองข้อมูลอุปกรณ์ที่คุณอนุญาต; และ Google สำหรับโฆษณาในเวอร์ชันฟรี บุคคลที่คุณส่งออกหรือแชร์ไฟล์ให้จะได้รับไฟล์นั้นจากคุณ เนื้อหาเอกสารที่อยู่ในอุปกรณ์ของคุณคุณเป็นผู้เก็บรักษา เราไม่สามารถเข้าถึงได้ ในกรณีที่กฎหมายยังถือว่าผู้ให้บริการแอปที่ทำงานบนอุปกรณ์เป็นผู้รับผิดชอบต่อการประมวลผลนั้น วัตถุประสงค์เดียวคือฟีเจอร์ที่คุณเลือก ที่เก็บข้อมูลคืออุปกรณ์ และคุณใช้เครื่องมือลบ ส่งออก และการตั้งค่าในแอปเพื่อใช้สิทธิของคุณ</p>
+
+  <h2 id="th-scope">2. นโยบายนี้ครอบคลุมอะไร</h2>
+  <p>ครอบคลุมแอป LoanSnug และหน้านโยบายความเป็นส่วนตัวนี้ ใช้บังคับในทุกที่ที่แอปมีให้บริการบน App Store รวมถึงสหรัฐอเมริกา เวียดนาม อินโดนีเซีย เขตเศรษฐกิจยุโรป สหราชอาณาจักร สวิตเซอร์แลนด์ และสโตร์อื่นๆ</p>
+  <p>ขณะนี้รายการตรวจสอบเอกสารภายในแอปจัดเตรียมไว้สำหรับสหรัฐอเมริกา เวียดนาม และอินโดนีเซีย คุณยังคงติดตั้งแอปในประเทศอื่นได้ แนวปฏิบัติด้านความเป็นส่วนตัวในหน้านี้คือแนวปฏิบัติที่เราใช้ในทุกประเทศที่มีการเสนอแอป ในกรณีที่กฎหมายท้องถิ่นของคุณเข้มงวดกว่า เราปฏิบัติตามกฎที่เข้มงวดกว่านั้นสำหรับคุณ</p>
+  <p>ข้อจำกัดเดียวกันใช้ในทุกประเทศและภูมิภาคที่มีการเสนอแอป เราไม่นำเอกสารของคุณไปไว้บนเซิร์ฟเวอร์ของเรา เราไม่ขายเอกสาร เราไม่ใช้เอกสารเพื่อเลือกโฆษณา และเราไม่ตัดสินใจเรื่องการให้สินเชื่อ คุณไม่จำเป็นต้องให้ข้อมูลส่วนบุคคลแก่เราเพื่อใช้เครื่องมือเอกสาร เพราะเครื่องมือเหล่านั้นทำงานบนอุปกรณ์ของคุณ นโยบายนี้ไม่ได้ยกเว้นข้อกำหนดในท้องถิ่นเกี่ยวกับตัวแทน การจดทะเบียน หรือความยินยอมแยกต่างหากก่อนที่ข้อมูลโฆษณาจะออกจากประเทศของคุณ และไม่ได้ระบุว่าขั้นตอนใดๆ เช่นนั้นได้ดำเนินการแล้ว เว้นแต่ข้อ 1 จะระบุไว้ คุณสามารถปฏิเสธการติดตามและความยินยอมสำหรับโฆษณาได้ LoanSnug Pro ไม่ร้องขอโฆษณา</p>
+
+  <h2 id="th-app">3. แอปทำอะไร</h2>
+  <p>LoanSnug ช่วยให้คุณจัดระเบียบเอกสารที่คุณอาจต้องการสำหรับการสมัครสินเชื่อ ได้แก่ เอกสารระบุตัวตน การทำงาน รายได้ ทรัพย์สิน เอกสารเฉพาะของสินเชื่อ และภาษี แอปสามารถสแกนหรือนำเข้าไฟล์ อ่านวันที่และคุณภาพพื้นฐานของไฟล์บนอุปกรณ์ของคุณ ชี้ให้เห็นสิ่งที่ขาด และสร้างชุดเอกสารเพื่อให้คุณส่งออกเอง</p>
+  <div class="callout"><p>LoanSnug ไม่ยื่นใบสมัคร ไม่เชื่อมต่อกับผู้ให้สินเชื่อ ไม่ดึงรายงานเครดิต ไม่ให้คะแนนเครดิต ไม่ยืนยันตัวตนหรือรายได้ และไม่ตรวจจับเอกสารปลอม ผลลัพธ์อธิบายว่าไฟล์ของคุณถูกจัดระเบียบอย่างไรและการตรวจสอบบนอุปกรณ์พบอะไร ผลลัพธ์ไม่ใช่การตัดสินใจเรื่องการให้สินเชื่อ</p></div>
+
+  <h2 id="th-ondevice">4. ข้อมูลที่อยู่ในอุปกรณ์ของคุณ</h2>
+  <p>ข้อมูลต่อไปนี้ถูกเก็บในที่เก็บข้อมูลส่วนตัวของแอปบน iPhone หรือ iPad ของคุณ เราไม่ได้รับข้อมูลนี้</p>
+  <h3>เอกสารที่คุณเพิ่ม</h3>
+  <p>คุณสามารถสแกนด้วยกล้อง เลือกรูปภาพ หรือนำเข้าไฟล์ แอปจะบันทึกสำเนาไว้ ไฟล์เหล่านั้นอาจมีเนื้อหาที่ละเอียดอ่อนมาก เพราะคุณเป็นผู้เลือกเอง เช่น เอกสารระบุตัวตนที่มีรูปถ่าย ใบแจ้งยอดธนาคาร เอกสารการจ่ายเงินเดือน เอกสารภาษี หรือเอกสารทำนองเดียวกัน ไฟล์ต้นฉบับยังคงอยู่บนอุปกรณ์จนกว่าคุณจะลบ</p>
+  <h3>รายละเอียดที่คุณพิมพ์</h3>
+  <p>การเตรียมเอกสารอาจรวมถึงชื่อ ประเทศ ประเภทสินเชื่อ วัตถุประสงค์ วันที่ที่วางแผนไว้ หมวดหมู่แหล่งรายได้ ความถี่ในการรับเงิน ตัวเลือกในรายการตรวจสอบ ชื่อของรายการตรวจสอบที่คุณเพิ่ม ชื่อเล่นของธนาคาร ชื่อธนาคารที่ไม่บังคับ และบันทึก แอปขอชื่อเล่น ไม่ใช่หมายเลขบัญชี บันทึกเป็นข้อความอิสระ อย่าใส่หมายเลขประจำตัวหรือหมายเลขบัญชีในบันทึก หากคุณไม่ต้องการให้ถูกเก็บไว้แม้จะอยู่บนอุปกรณ์</p>
+  <h3>สิ่งที่การตรวจสอบบนอุปกรณ์บันทึกไว้</h3>
+  <p>แอปสามารถบันทึกวันที่ที่อ่านได้ (รวมถึงวันหมดอายุ เดือนของใบแจ้งยอด หรือปีภาษี) ผลการตรวจสอบคุณภาพไฟล์ จำนวนหน้า ขนาดไฟล์ แฮชของไฟล์ ลายนิ้วมือแบบทางเดียวของข้อความที่รู้จำได้ และความยาวของข้อความนั้น ลายนิ้วมือนี้ช่วยตรวจจับไฟล์ที่ซ้ำกันหรืออ่านไม่ได้ ตัวข้อความที่รู้จำได้จะไม่ถูกบันทึก แอปอาจบันทึกไว้บนอุปกรณ์เท่านั้น ซึ่งคำอธิบายเชิงตัวเลขว่าหน้าแรกมีลักษณะอย่างไร เพื่อให้สังเกตหน้าที่คล้ายกันได้ คำอธิบายนั้นไม่ใช่สำเนาของหน้า และไม่ถูกส่งถึงเรา</p>
+  <p>หากมีบาร์โค้ดของใบขับขี่หรือแถบข้อมูลที่เครื่องอ่านได้ของหนังสือเดินทาง แอปจะใช้เพื่ออ่านวันหมดอายุเท่านั้น ช่องข้อมูลอื่นในบาร์โค้ดหรือแถบนั้น รวมถึงหมายเลขเอกสาร จะไม่ถูกบันทึก รหัสผ่าน PDF ที่คุณป้อนใช้เพื่อสร้างสำเนาที่ปลดล็อกแล้วและจะไม่ถูกเก็บไว้ รหัสผ่านที่คุณตั้งสำหรับการส่งออกใช้สำหรับการส่งออกนั้นและจะไม่ถูกบันทึก</p>
+  <h3>การตั้งค่าและบันทึกการซื้อในเครื่อง</h3>
+  <p>แอปเก็บค่ากำหนดไว้บนอุปกรณ์ ได้แก่ รูปลักษณ์ การล็อกแอป เวลาที่ต้องใช้การล็อก การปิดบังแอปในตัวสลับแอปหรือไม่ การรวมเอกสารไว้ในการสำรองข้อมูลอุปกรณ์หรือไม่ สวิตช์การเตือน เวลาเตือน จำนวนครั้งที่เปิดแอป และครั้งล่าสุดที่พิจารณาแสดงการขอให้คะแนน แอปยังเก็บไว้บนอุปกรณ์เท่านั้นว่า LoanSnug Pro เปิดใช้งานอยู่หรือไม่ การเตรียมเอกสารใดที่ปลดล็อกรายงานแบบละเอียดแล้ว เครดิตการส่งออกชุดเอกสารที่ยังไม่ได้ใช้ และตัวระบุธุรกรรมของ Apple ที่จำเป็นเพื่อใช้การซื้อเพียงครั้งเดียว แอปไม่เก็บ Apple ID หรือหมายเลขบัตรชำระเงินของคุณ</p>
+
+  <h2 id="th-leaves">5. เมื่อใดที่ข้อมูลอาจออกจากอุปกรณ์ของคุณ</h2>
+  <h3>เมื่อคุณส่งออกหรือแชร์</h3>
+  <p>เอกสารออกจากแอปเมื่อคุณส่งออก พิมพ์ หรือแชร์ เช่น ผ่าน AirDrop, Mail, Files หรือแอปอื่นที่คุณเลือก เราไม่เห็นการโอนนั้นและเราไม่ได้เลือกผู้รับ หากคุณป้องกันการส่งออกด้วยรหัสผ่าน PDF แต่ละไฟล์จะถูกเข้ารหัสด้วยรหัสผ่านนั้น ไฟล์ ZIP ของไฟล์แยกต่างหากไม่ได้ถูกเข้ารหัสในตัวเอง ให้คุณแจ้งรหัสผ่านแก่อีกฝ่ายเอง</p>
+  <h3>การสำรองข้อมูลอุปกรณ์</h3>
+  <p>โดยค่าเริ่มต้น เอกสารจะรวมอยู่ในการสำรองข้อมูลของอุปกรณ์ หากเปิดการสำรองข้อมูล iCloud หรือการสำรองข้อมูลบนคอมพิวเตอร์ไว้ Apple หรือคอมพิวเตอร์เครื่องนั้นอาจเก็บข้อมูลสำรองไว้ การสำรองข้อมูลเหล่านั้นจัดการโดย Apple หรือโดยคุณ ไม่ใช่โดย LoanSnug คุณปิดสิ่งนี้ได้ในการล็อกแอปและความปลอดภัย เมื่อปิดอยู่ เอกสารจะไม่รวมอยู่ในการสำรองข้อมูลอุปกรณ์ และจะสูญหายหากเปลี่ยนอุปกรณ์โดยไม่มีสำเนาอื่น</p>
+  <h3>การโฆษณา</h3>
+  <p>ในเวอร์ชันฟรี Google อาจได้รับข้อมูลโฆษณาที่อธิบายไว้ในข้อ 6 ข้อมูลนั้นไม่รวมเอกสารของคุณหรือวันที่และผลการตรวจสอบที่อ่านจากเอกสาร</p>
+  <h3>การซื้อ</h3>
+  <p>การชำระเงินจะถูกเรียกเก็บจาก Apple ID ของคุณและดำเนินการโดย Apple Apple ได้รับรายละเอียดการชำระเงิน เราได้รับผลของการซื้อบนอุปกรณ์ผ่าน StoreKit เราไม่ได้รับหมายเลขบัตรของคุณ</p>
+  <h3>ข้อความที่คุณส่งถึงเรา</h3>
+  <p>หากคุณส่งอีเมลถึง <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> เราจะได้รับทุกสิ่งที่คุณใส่ในข้อความนั้น อย่าส่งเอกสารระบุตัวตน หมายเลขบัญชี หรือไฟล์ที่ละเอียดอ่อนอื่นๆ เว้นแต่เราได้ขอไฟล์เหล่านั้นเพื่อแก้ปัญหาเฉพาะเรื่องและคุณเลือกที่จะส่ง กล่องจดหมายนี้ให้บริการโดย Google เราลบข้อความออกจากกล่องจดหมายนั้น หรือลบข้อมูลที่ระบุตัวคุณ ภายใน 24 เดือนหลังจากปิดคำขอ เว้นแต่ต้องใช้ระยะเวลาที่นานกว่านั้นเพื่อปฏิบัติตามหน้าที่ตามกฎหมายหรือเพื่อจัดการข้อพิพาท สำเนาอาจยังคงอยู่กับ Google ตามกฎของ Google เอง คุณอาจขอให้เราลบข้อความสนับสนุนเร็วกว่านั้น และเราจะลบออกจากกล่องจดหมาย เว้นแต่กฎหมายกำหนดให้เราต้องเก็บไว้ หากการละเมิดข้อมูลเกี่ยวกับข้อความที่คุณส่งถึงเรามีแนวโน้มที่จะก่อให้เกิดอันตรายร้ายแรงและกฎหมายกำหนดให้ต้องแจ้ง เราจะแจ้งคุณและหน่วยงานที่กฎหมายนั้นระบุ</p>
+
+  <h2 id="th-ads">6. การโฆษณา การติดตาม และความยินยอม</h2>
+  <p>เวอร์ชันฟรีแสดงโฆษณาจาก Google AdMob ได้แก่ แบนเนอร์ โฆษณาที่ระบุว่า “โฆษณา” ภายในหน้า โฆษณาเต็มหน้าจอในช่วงพักของขั้นตอน โฆษณาเมื่อเปิดแอป และวิดีโอรับรางวัลที่ไม่บังคับ วิดีโอรับรางวัลเริ่มโดยคุณ การดูวิดีโอเหล่านี้สามารถปลดล็อกรายงานแบบละเอียดหรือการส่งออกชุดเอกสารหนึ่งครั้งแทนการซื้อ LoanSnug Pro ลบโฆษณาออก ผู้ใช้ Pro จะไม่เห็นข้อความขออนุญาตติดตามหรือแบบฟอร์มความยินยอมสำหรับโฆษณา เพราะแอปไม่ร้องขอโฆษณาสำหรับพวกเขา</p>
+  <p>เพื่อส่งมอบ รักษาความปลอดภัย วัดผล และ ในกรณีที่อนุญาต ปรับโฆษณาให้เหมาะกับแต่ละบุคคล Google อาจประมวลผล:</p>
+  <ul>
+    <li>ที่อยู่ IP และตำแหน่งโดยประมาณที่ได้จากที่อยู่ IP นั้น;</li>
+    <li>ตัวระบุอุปกรณ์และตัวระบุโฆษณา รวมถึงตัวระบุสำหรับผู้ลงโฆษณาเฉพาะเมื่อคุณอนุญาตการติดตาม;</li>
+    <li>การโต้ตอบกับโฆษณา การวินิจฉัย และสัญญาณป้องกันการฉ้อโกง;</li>
+    <li>ตัวเลือกความยินยอมสำหรับโฆษณาของคุณ</li>
+  </ul>
+  <p>แอปขอ App Tracking Transparency ก่อนขอความยินยอมสำหรับโฆษณา ในกรณีที่ Apple กำหนดให้ต้องมีข้อความขออนุญาตนั้น ประโยคของระบบระบุว่าตัวระบุโฆษณาใช้เพื่อแสดงโฆษณาที่เกี่ยวข้องมากขึ้นและวัดประสิทธิภาพของโฆษณา หากคุณอนุญาตการติดตาม Google อาจใช้ตัวระบุนั้นเพื่อวัตถุประสงค์เหล่านั้น หากคุณไม่อนุญาตการติดตาม แอปจะไม่อนุญาตให้ใช้ตัวระบุโฆษณา โฆษณาอาจยังปรากฏโดยใช้วิธีที่จำกัดกว่า รวมถึงโฆษณาตามบริบทและ SKAdNetwork ของ Apple หากเครื่องมือความยินยอมของ Google ระบุว่าสามารถร้องขอโฆษณาได้ ในกรณีที่ต้องมีแบบฟอร์มความเป็นส่วนตัว แอปจะร้องขอโฆษณาก็ต่อเมื่อ User Messaging Platform ของ Google อนุญาตเท่านั้น</p>
+  <p>คุณเปลี่ยนสิ่งนี้ได้ทุกเมื่อ:</p>
+  <ul>
+    <li>การตั้งค่า iOS → ความเป็นส่วนตัวและความปลอดภัย → การติดตาม สำหรับ LoanSnug;</li>
+    <li>ในแอป การตั้งค่า → ตัวเลือกความเป็นส่วนตัวของโฆษณา เมื่อมีการแสดงแถวนั้น;</li>
+    <li><a href="https://myadcenter.google.com" rel="noopener noreferrer">My Ad Center</a> ของ Google;</li>
+    <li>หรือซื้อ LoanSnug Pro ซึ่งลบโฆษณาออก</li>
+  </ul>
+  <p>เราไม่ขายเอกสารของคุณหรือข้อมูลในเอกสารเพื่อเงิน เราไม่ใช้เนื้อหาเอกสารเพื่อเลือกโฆษณา หากคุณอนุญาตโฆษณาที่ปรับให้เหมาะกับแต่ละบุคคล Google และพันธมิตรด้านโฆษณาอาจใช้ตัวระบุอุปกรณ์และการโต้ตอบกับโฆษณาเพื่อแสดงโฆษณาข้ามแอปและเว็บไซต์ กฎหมายของบางรัฐในสหรัฐอเมริกาถือว่าการกระทำนั้นเป็น “การแบ่งปัน” เพื่อการโฆษณาเชิงพฤติกรรมข้ามบริบท หรือเป็น “การขาย” แม้จะไม่มีการจ่ายเงินสำหรับข้อมูลนั้นก็ตาม การปฏิเสธการติดตาม การใช้ตัวเลือกความเป็นส่วนตัวของโฆษณา หรือการซื้อ Pro คือวิธีที่คุณใช้สิทธิไม่เข้าร่วมการใช้เพื่อการโฆษณานั้น เราไม่เสนอสิ่งจูงใจทางการเงินเพื่อให้อนุญาตการติดตาม การปฏิเสธการติดตาม การปฏิเสธแบบฟอร์มความยินยอมสำหรับโฆษณา หรือการซื้อ LoanSnug Pro เป็นการไม่เข้าร่วมการขายและการแบ่งปันเพื่อการโฆษณาเชิงพฤติกรรมข้ามบริบท ในทุกที่ที่ใช้แนวคิดเหล่านั้น คุณไม่จำเป็นต้องมีบัญชีเพื่อไม่เข้าร่วม</p>
+  <p>การเปิดเผยของ Google อยู่ใน <a href="https://policies.google.com/privacy" rel="noopener noreferrer">นโยบายความเป็นส่วนตัวของ Google</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">Google ใช้ข้อมูลจากเว็บไซต์หรือแอปที่ใช้บริการของ Google อย่างไร</a> และ <a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer">AdMob และความเป็นส่วนตัวของผู้ใช้</a></p>
+
+  <h2 id="th-permissions">7. สิทธิ์ของอุปกรณ์</h2>
+  <table>
+    <tr><th>สิทธิ์</th><th>ใช้เมื่อใด</th><th>สิ่งที่เราได้รับ</th></tr>
+    <tr><td>กล้อง</td><td>เฉพาะเมื่อคุณสแกนเอกสาร</td><td>ไม่มีอะไรออกจากอุปกรณ์ การสแกนถูกบันทึกไว้ในแอป</td></tr>
+    <tr><td>รูปภาพ</td><td>คุณเลือกรูปภาพในตัวเลือกของระบบ แอปไม่ขอเข้าถึงคลังรูปภาพทั้งหมดของคุณ</td><td>เฉพาะรูปภาพที่คุณเลือก ซึ่งถูกบันทึกไว้ในแอป</td></tr>
+    <tr><td>ไฟล์</td><td>คุณนำเข้าไฟล์ที่คุณเลือก</td><td>ไฟล์นั้น ซึ่งถูกบันทึกไว้ในแอป</td></tr>
+    <tr><td>Face ID, Touch ID หรือรหัสผ่าน</td><td>เฉพาะเมื่อคุณเปิดการล็อกแอป</td><td>ความสำเร็จหรือความล้มเหลว ภาพและแม่แบบข้อมูลชีวมิติอยู่กับอุปกรณ์ เราไม่เคยได้รับสิ่งเหล่านั้น</td></tr>
+    <tr><td>การแจ้งเตือน</td><td>หากคุณอนุญาตการเตือน</td><td>ไม่มีอะไรถูกส่งถึงเรา การเตือนถูกตั้งเวลาไว้บนอุปกรณ์ ข้อความของการเตือนไม่รวมชื่อของคุณ หมายเลขบัญชี หรือจำนวนเงิน การเตือนวันหมดอายุอาจระบุประเภทของเอกสาร</td></tr>
+    <tr><td>การติดตาม</td><td>เวอร์ชันฟรี เพื่อให้วัดผลโฆษณาและทำให้เกี่ยวข้องมากขึ้นได้ หากคุณอนุญาต</td><td>เราไม่ได้รับตัวระบุโฆษณาบนเซิร์ฟเวอร์ของเรา Google อาจได้รับหากคุณอนุญาตการติดตาม</td></tr>
+    <tr><td>เครือข่าย</td><td>โฆษณา App Store และวิธีแชร์ใดๆ ที่คุณเลือกซึ่งต้องใช้การเชื่อมต่อ</td><td>อธิบายไว้ในข้อ 5 และ 6 การจัดระเบียบเอกสารไม่ต้องใช้บัญชี</td></tr>
+  </table>
+
+  <h2 id="th-bases">8. วัตถุประสงค์และฐานทางกฎหมาย</h2>
+  <p>ในกรณีที่ GDPR, UK GDPR หรือกฎหมายที่คล้ายกันมีผลใช้บังคับ เราอาศัยฐานต่อไปนี้สำหรับข้อมูลส่วนบุคคลที่เราประมวลผลจริง เอกสารบนอุปกรณ์ที่เราไม่เคยได้รับถูกอธิบายไว้ข้างต้นเพื่อให้คุณเข้าใจแอป เอกสารเหล่านั้นอยู่ภายใต้การควบคุมของคุณบนอุปกรณ์ของคุณ</p>
+  <table>
+    <tr><th>วัตถุประสงค์</th><th>ฐาน</th></tr>
+    <tr><td>แสดงแอป บันทึกงานของคุณบนอุปกรณ์ และให้ฟีเจอร์ที่คุณร้องขอ</td><td>สัญญา สำหรับบริการที่คุณร้องขอ การประมวลผลบนอุปกรณ์ยังคงอยู่บนอุปกรณ์</td></tr>
+    <tr><td>โฆษณาที่ปรับให้เหมาะกับแต่ละบุคคลและการใช้ตัวระบุโฆษณา</td><td>ความยินยอม คุณปฏิเสธหรือถอนได้</td></tr>
+    <tr><td>การส่งมอบโฆษณาแบบจำกัด ความปลอดภัย และการป้องกันการฉ้อโกง ในกรณีที่ไม่ต้องใช้ความยินยอม</td><td>ประโยชน์โดยชอบด้วยกฎหมายในการดำเนินเวอร์ชันฟรีที่สนับสนุนด้วยโฆษณาอย่างปลอดภัย คุณอาจคัดค้านได้ในกรณีที่กฎหมายอนุญาต</td></tr>
+    <tr><td>การเตือนที่ไม่บังคับ การรวมเข้าในการสำรองข้อมูลอุปกรณ์ที่ไม่บังคับ การล็อกแอป</td><td>ความยินยอมหรือขั้นตอนที่คุณดำเนินการบนอุปกรณ์ คุณปิดแต่ละอย่างได้</td></tr>
+    <tr><td>อ่านและตอบอีเมลที่คุณส่งถึงเรา และเก็บไว้ตามที่กฎหมายกำหนด</td><td>สัญญา ประโยชน์โดยชอบด้วยกฎหมาย หรือหน้าที่ตามกฎหมาย แล้วแต่ข้อความ</td></tr>
+    <tr><td>การซื้อ</td><td>สัญญา ซึ่งดำเนินการโดย Apple ตามข้อกำหนดของ Apple</td></tr>
+  </table>
+  <p>เราไม่ตัดสินใจที่ก่อให้เกิดผลทางกฎหมายหรือผลกระทบอย่างมีนัยสำคัญในลักษณะเดียวกันเกี่ยวกับสินเชื่อโดยวิธีอัตโนมัติ แอปไม่ตัดสินว่าคุณมีคุณสมบัติได้รับสินเชื่อหรือไม่</p>
+
+  <h2 id="th-sensitive">9. ข้อมูลที่ละเอียดอ่อน</h2>
+  <p>ไฟล์ที่คุณนำเข้าอาจมีข้อมูลที่กฎหมายความเป็นส่วนตัวถือว่าละเอียดอ่อน ได้แก่ ตัวระบุของรัฐบาล หมายเลขบัญชีฉบับเต็ม รายละเอียดทางการเงิน รายละเอียดทางภาษี หรือรูปถ่ายใบหน้าบนเอกสารระบุตัวตน เนื้อหานั้นอยู่ในไฟล์บนอุปกรณ์ของคุณ เราไม่ขอให้คุณพิมพ์หมายเลขประกันสังคมหรือหมายเลขประจำตัวประชาชนอื่นๆ หมายเลขบัญชีธนาคาร จำนวนรายได้ คะแนนเครดิต หรืออัตราดอกเบี้ย</p>
+  <p>เราไม่ใช้ไฟล์เหล่านั้นเพื่อสร้างโปรไฟล์ และเราไม่ฝึกโมเดลด้วยไฟล์เหล่านั้น Face ID เมื่อคุณเปิดการล็อกแอป จัดการโดยระบบปฏิบัติการ</p>
+  <p>ตัวระบุโฆษณาและตัวระบุที่แม่นยำที่ใช้เพื่อการโฆษณาข้ามบริบทอาจเป็นข้อมูลส่วนบุคคลที่ “ละเอียดอ่อน” ตามกฎหมายของบางรัฐในสหรัฐอเมริกา เราไม่ใช้ตัวระบุนั้นเว้นแต่คุณอนุญาตการติดตาม คุณปฏิเสธได้</p>
+
+  <h2 id="th-retention">10. เก็บไว้นานเท่าใด และวิธีลบ</h2>
+  <ul>
+    <li>เอกสาร การเตรียมเอกสาร บันทึก ผลการตรวจสอบบนอุปกรณ์ และการตั้งค่า อยู่บนอุปกรณ์จนกว่าคุณจะลบ หรือจนกว่าคุณจะลบแอป</li>
+    <li>ในแอป ที่เก็บข้อมูลสามารถลบเอกสารได้ การลบการเตรียมเอกสารจะลบการเตรียมเอกสารนั้น การลบแอปจะลบข้อมูลของแอปออกจากอุปกรณ์นั้น</li>
+    <li>สำเนาอาจยังคงอยู่ในข้อมูลสำรองบน iCloud หรือคอมพิวเตอร์ที่สร้างขึ้นขณะที่เปิด “รวมเอกสารไว้ในการสำรองข้อมูลอุปกรณ์” ไว้ ให้ลบข้อมูลสำรองนั้นผ่าน Apple หรือคอมพิวเตอร์ของคุณหากต้องการให้หายไป เราลบไม่ได้ เพราะเราไม่ได้เก็บไว้</li>
+    <li>LoanSnug Pro สามารถกู้คืนจาก Apple ID ของคุณด้วย กู้คืนการซื้อ การปลดล็อกรายงานแบบละเอียดที่ชำระเงินแล้วและเครดิตการส่งออกชุดเอกสารที่ชำระเงินแล้วถูกเก็บไว้สำหรับอุปกรณ์นั้น Apple จะไม่กู้คืนสิ่งเหล่านี้หลังจากคุณลบแอป เว้นแต่การสำรองข้อมูลอุปกรณ์จะกู้คืนข้อมูลของแอป การปลดล็อกที่ได้จากการดูโฆษณาถูกเก็บไว้บนอุปกรณ์เท่านั้นและไม่ใช่การซื้อ</li>
+    <li>Google เก็บข้อมูลโฆษณาตามกฎการเก็บรักษาของ Google Apple เก็บบันทึกการซื้อตามกฎของ Apple เราไม่สามารถลบสำเนาเหล่านั้นแทนพวกเขาได้ ใช้ลิงก์ของ Google และ Apple ในนโยบายนี้เพื่อยื่นคำขอไปยังพวกเขา</li>
+    <li>อีเมลสนับสนุนถูกเก็บไว้เฉพาะตามระยะเวลาที่อธิบายไว้ในข้อ 5</li>
+  </ul>
+  <p>ไม่มีบัญชี LoanSnug ให้ลบ กฎการลบบัญชีที่ใช้กับแอปที่มีบัญชีไม่ได้ทำให้เกิดบัญชีขึ้นที่นี่</p>
+
+  <h2 id="th-security">11. ความปลอดภัย</h2>
+  <p>ไฟล์เอกสารถูกเก็บด้วยการป้องกันไฟล์แบบสมบูรณ์ ดังนั้น iOS จึงเก็บไฟล์ไว้ในสถานะเข้ารหัสและเข้าถึงไม่ได้ขณะที่อุปกรณ์ล็อกอยู่ การล็อกแอปเป็นตัวเลือกและใช้ Face ID, Touch ID หรือรหัสผ่านของอุปกรณ์ การซ่อนเนื้อหาของแอปในตัวสลับแอปเปิดอยู่เว้นแต่คุณปิด รหัสผ่านที่คุณพิมพ์สำหรับ PDF จะไม่ถูกบันทึก</p>
+  <p>ไม่มีวิธีการใดสมบูรณ์แบบ คุณเป็นผู้รับผิดชอบรหัสผ่านอุปกรณ์ของคุณ ผู้ที่ปลดล็อกอุปกรณ์ได้ และบุคคลที่คุณแชร์ไฟล์ให้ เราไม่สามารถรีเซ็ตรหัสผ่านอุปกรณ์ที่ลืม และเราไม่สามารถกู้คืนไฟล์หลังจากที่ถูกลบ เพราะเราไม่ได้เก็บสำเนาไว้</p>
+
+  <h2 id="th-rights">12. ทางเลือกและสิทธิของคุณ</h2>
+  <p>ขึ้นอยู่กับที่ที่คุณอาศัยอยู่ คุณอาจมีสิทธิที่จะรับรู้ เข้าถึง แก้ไข ลบ รับสำเนา จำกัดหรือคัดค้านการประมวลผล ถอนความยินยอม ไม่เข้าร่วมการขายหรือการแบ่งปันเพื่อการโฆษณาแบบกำหนดเป้าหมาย ไม่เข้าร่วมการสร้างโปรไฟล์บางประเภท และอุทธรณ์การปฏิเสธ คุณจะไม่ถูกเลือกปฏิบัติจากการใช้สิทธิด้านความเป็นส่วนตัว สิทธิเหล่านี้ไม่เด็ดขาด กฎหมายอาจจำกัดสิทธิเหล่านี้</p>
+  <p>เนื่องจากเราไม่ได้รับเอกสารของคุณ เครื่องมือโดยตรงจึงอยู่บนอุปกรณ์:</p>
+  <ul>
+    <li>เข้าถึงและขอสำเนาโดยการเปิดหรือส่งออกไฟล์;</li>
+    <li>แก้ไขวันที่ ชื่อ หรือบันทึกในแอป;</li>
+    <li>ลบเอกสาร การเตรียมเอกสาร หรือแอป;</li>
+    <li>ถอนความยินยอมสำหรับการติดตาม โฆษณา การแจ้งเตือน การรวมในการสำรองข้อมูล หรือการล็อกแอปในการตั้งค่าที่อธิบายไว้ข้างต้น</li>
+  </ul>
+  <p>สำหรับข้อมูลส่วนบุคคลที่คุณส่งถึงเรา ให้ส่งอีเมลถึง <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> เราอาจต้องการข้อมูลที่เพียงพอเพื่อค้นหาข้อความ และเราอาจปฏิเสธคำขอที่กฎหมายไม่ได้กำหนดให้เราต้องปฏิบัติตาม เรายืนยันการได้รับคำขอที่เราระบุตัวได้โดยไม่ชักช้าเกินสมควร ในกรณีที่กฎหมายของคุณกำหนดกำหนดเวลา รวมถึงกำหนดเวลา 72 ชั่วโมงสำหรับคำขอที่ถูกต้องตามกฎของเวียดนาม เราปฏิบัติตามกำหนดเวลานั้น ในกรณีที่กฎหมายของคุณไม่ได้กำหนดกำหนดเวลาที่สั้นกว่า เรามุ่งหมายที่จะดำเนินการตามคำขอให้เสร็จภายใน 30 วัน เราขยายเวลานั้นเฉพาะที่กฎหมายอนุญาต และเราจะแจ้งคุณหากเราทำเช่นนั้น</p>
+  <p>คุณอาจใช้ตัวแทนที่ได้รับอนุญาตในกรณีที่กฎหมายของคุณอนุญาต เราอาจขอหลักฐานจากตัวแทน และเราอาจยืนยันคำขอกับคุณ</p>
+
+  <h2 id="th-us">13. สหรัฐอเมริกา</h2>
+  <p>ข้อนี้เป็นประกาศสำหรับผู้อยู่อาศัยในรัฐที่มีกฎหมายความเป็นส่วนตัวของผู้บริโภค รวมถึงแคลิฟอร์เนีย โคโลราโด คอนเนตทิคัต เวอร์จิเนีย ยูทาห์ เท็กซัส โอเรกอน มอนทานา และรัฐอื่นๆ ที่รับกฎที่คล้ายกัน ข้อนี้เป็นส่วนเสริมของส่วนที่เหลือของนโยบายนี้</p>
+  <table>
+    <tr><th>หมวดหมู่</th><th>สิ่งที่เกิดขึ้น</th><th>เราขายหรือแบ่งปันหรือไม่</th></tr>
+    <tr><td>ตัวระบุ เช่น ที่อยู่ IP หรือตัวระบุโฆษณา</td><td>ประมวลผลโดย Google เมื่อเวอร์ชันฟรีร้องขอโฆษณา ตัวระบุโฆษณาใช้เฉพาะเมื่อคุณอนุญาตการติดตาม รหัสการเตรียมเอกสารในเครื่องอยู่บนอุปกรณ์</td><td>เราไม่ขายเพื่อเงิน โฆษณาที่ปรับให้เหมาะกับแต่ละบุคคลโดย Google อาจเป็น “การแบ่งปัน” หรือ “การขาย” ตามกฎหมายของรัฐหากคุณอนุญาต ให้ไม่เข้าร่วมตามที่อธิบายไว้ในข้อ 6</td></tr>
+    <tr><td>ข้อมูลเชิงพาณิชย์</td><td>Apple ดำเนินการชำระเงิน แอปเก็บการปลดล็อกไว้บนอุปกรณ์</td><td>ไม่</td></tr>
+    <tr><td>กิจกรรมทางอินเทอร์เน็ตหรือเครือข่าย</td><td>Google อาจประมวลผลการโต้ตอบกับโฆษณาและการวินิจฉัย</td><td>ตัวเลือกการไม่เข้าร่วมเดียวกันกับตัวระบุ</td></tr>
+    <tr><td>ตำแหน่งทางภูมิศาสตร์โดยประมาณ</td><td>Google อาจได้ตำแหน่งโดยประมาณจากที่อยู่ IP เพื่อส่งมอบและวัดผลโฆษณา แอปไม่ใช้ GPS สำหรับเรื่องนี้</td><td>ตัวเลือกการไม่เข้าร่วมเดียวกันกับตัวระบุ</td></tr>
+    <tr><td>เนื้อหาของลูกค้าที่คุณนำเข้า รวมถึงเอกสารทางการเงิน เอกสารระบุตัวตน และเอกสารการจ้างงาน; ข้อมูลเสียง ภาพ หรือข้อมูลที่คล้ายกันในการสแกน; ข้อมูลทางวิชาชีพในจดหมายที่คุณนำเข้า</td><td>เก็บไว้บนอุปกรณ์ ไม่ส่งถึงเรา</td><td>ไม่</td></tr>
+    <tr><td>ข้อมูลส่วนบุคคลที่ละเอียดอ่อนในไฟล์เหล่านั้น และตัวระบุโฆษณาหากรัฐใดถือว่าละเอียดอ่อน</td><td>เนื้อหาของไฟล์อยู่บนอุปกรณ์ ตัวระบุโฆษณาใช้เฉพาะเมื่อได้รับอนุญาตการติดตาม</td><td>เราไม่ขายเนื้อหาของไฟล์ ไม่เข้าร่วมการใช้ตัวระบุโฆษณาโดยปฏิเสธการติดตาม</td></tr>
+    <tr><td>ข้อสรุปที่อนุมานได้</td><td>เราไม่สร้างโปรไฟล์เกี่ยวกับเครดิต สุขภาพ หรือความชอบของคุณจากเอกสารของคุณ</td><td>ไม่</td></tr>
+  </table>
+  <p>เราไม่ใช้หรือเปิดเผยข้อมูลส่วนบุคคลที่ละเอียดอ่อนเพื่อวัตถุประสงค์ที่ทำให้ผู้อยู่อาศัยในแคลิฟอร์เนียมีสิทธิ “จำกัดการใช้ข้อมูลส่วนบุคคลที่ละเอียดอ่อน” แยกต่างหากนอกเหนือจากการไม่เข้าร่วมด้านโฆษณาข้างต้น เราไม่แบ่งปันข้อมูลส่วนบุคคลกับบุคคลภายนอกเพื่อการตลาดโดยตรงของพวกเขาเองในลักษณะที่ทำให้เกิดการเปิดเผยตาม Shine the Light ของแคลิฟอร์เนีย เราไม่ขายหรือแบ่งปันข้อมูลส่วนบุคคลของบุคคลที่อายุต่ำกว่า 16 ปีโดยรู้เห็น</p>
+  <p>ผู้อยู่อาศัยในแคลิฟอร์เนียอาจขอเข้าถึงหรือขอลบข้อมูลส่วนบุคคลที่เรารวบรวม และอาจแก้ไขข้อมูลส่วนบุคคลที่ไม่ถูกต้อง เนื่องจากเราไม่ได้รวบรวมเนื้อหาของเอกสาร คำขอเหล่านั้นจะดำเนินการตามที่อธิบายไว้ในข้อ 12 นโยบายนี้เป็นประกาศของเรา ณ จุดที่รวบรวมข้อมูล</p>
+
+  <h2 id="th-eu">14. เขตเศรษฐกิจยุโรป สหราชอาณาจักร และสวิตเซอร์แลนด์</h2>
+  <p>คุณอาจขอให้เราดำเนินการตามสิทธิในข้อ 12 รวมถึงสิทธิในการยื่นเรื่องร้องเรียนต่อหน่วยงานกำกับดูแล รายชื่อหน่วยงานของเขตเศรษฐกิจยุโรปเผยแพร่โดย <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" rel="noopener noreferrer">European Data Protection Board</a> ในสหราชอาณาจักร หน่วยงานคือ <a href="https://ico.org.uk" rel="noopener noreferrer">Information Commissioner’s Office</a> ในสวิตเซอร์แลนด์ คือ Federal Data Protection and Information Commissioner</p>
+  <p>คุณอาจถอนความยินยอมได้ทุกเมื่อ การถอนไม่กระทบต่อการประมวลผลที่ชอบด้วยกฎหมายก่อนการถอน คุณอาจคัดค้านการประมวลผลที่อาศัยประโยชน์โดยชอบด้วยกฎหมาย ในกรณีที่เราอาศัยความยินยอมสำหรับโฆษณาที่ปรับให้เหมาะกับแต่ละบุคคล การปฏิเสธความยินยอมไม่ได้ห้ามคุณใช้เครื่องมือเอกสาร แต่อาจเปลี่ยนว่าจะแสดงโฆษณาที่ปรับให้เหมาะกับแต่ละบุคคล หรือโฆษณาใดๆ หรือไม่</p>
+  <p>หากภายหลังเราแต่งตั้งตัวแทนในสหภาพยุโรปหรือสหราชอาณาจักร เราจะระบุชื่อและรายละเอียดการติดต่อของตัวแทนไว้ในข้อ 1</p>
+
+  <h2 id="th-vn">15. เวียดนาม</h2>
+  <p>หากกฎหมายข้อมูลส่วนบุคคลของเวียดนามมีผลใช้บังคับกับการประมวลผลที่เราดำเนินการ รวมถึงกฎหมายว่าด้วยการคุ้มครองข้อมูลส่วนบุคคลและกฎที่ใช้บังคับกฎหมายนั้น ข้อนี้มีไว้สำหรับคุณ นี่ยังเป็นเหตุผลที่นโยบายนี้เผยแพร่เป็นภาษาเวียดนามด้วย</p>
+  <p>ไฟล์ที่คุณเก็บไว้ในแอปอาจเป็นข้อมูลส่วนบุคคลที่ละเอียดอ่อน เช่น ข้อมูลเอกสารระบุตัวตนและข้อมูลทางการเงิน ไฟล์เหล่านั้นถูกประมวลผลบนอุปกรณ์ของคุณเพื่อให้คุณจัดระเบียบได้ เราไม่รวบรวมไฟล์เหล่านั้น เราไม่โอนไฟล์เหล่านั้นออกนอกเวียดนาม และเราไม่โอนไฟล์เหล่านั้นให้ผู้ให้สินเชื่อ การโอนเกิดขึ้นก็ต่อเมื่อคุณเองส่งออกหรือแชร์ไฟล์</p>
+  <p>ข้อมูลโฆษณาที่อธิบายไว้ในข้อ 6 อาจถูกประมวลผลโดย Google นอกเวียดนามเมื่อเวอร์ชันฟรีแสดงโฆษณา การประมวลผลนั้นเป็นไปตามตัวเลือกการติดตามและตัวเลือกความยินยอมสำหรับโฆษณาของคุณ คุณปฏิเสธได้ LoanSnug Pro ไม่ร้องขอโฆษณา ข้อนี้ไม่ได้ระบุว่าการประเมินหรือการยื่นเรื่องเกี่ยวกับการโอนข้ามพรมแดนได้ดำเนินการเสร็จแล้ว</p>
+  <p>คุณอาจขอรับทราบ ให้ความยินยอมหรือถอนความยินยอม เข้าถึง แก้ไข ลบ จำกัด และคัดค้าน และคุณอาจร้องเรียนต่อหน่วยงานที่รับผิดชอบการคุ้มครองข้อมูลส่วนบุคคลในเวียดนาม โปรดติดต่อเราก่อนที่ <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> เราจะตอบภายในระยะเวลาที่กฎหมายเวียดนามกำหนดสำหรับคำขอที่ถูกต้อง รวมถึงภายใน 72 ชั่วโมงในกรณีที่กำหนดเวลานั้นใช้บังคับ</p>
+
+  <h2 id="th-indonesia">16. อินโดนีเซีย</h2>
+  <p>หากกฎหมายข้อมูลส่วนบุคคลของอินโดนีเซียมีผลใช้บังคับกับการประมวลผลที่เราดำเนินการ รวมถึงกฎหมายเลขที่ 27 ปี 2022 ว่าด้วยการคุ้มครองข้อมูลส่วนบุคคลและกฎที่ใช้บังคับกฎหมายนั้น ข้อนี้มีไว้สำหรับคุณ นี่ยังเป็นเหตุผลที่นโยบายนี้เผยแพร่เป็นภาษาอินโดนีเซียด้วย ข้อความภาษาอินโดนีเซียเป็นคำแปลเพื่อให้อ่านง่าย หากแตกต่างจากข้อความภาษาอังกฤษนี้ ให้ถือตามข้อความภาษาอังกฤษนี้ เว้นแต่กฎหมายบังคับกำหนดให้ได้ผลลัพธ์ที่แตกต่างออกไป</p>
+  <p>ไฟล์ที่คุณเก็บไว้ในแอปอาจเป็นข้อมูลส่วนบุคคลเฉพาะ เช่น ข้อมูลเอกสารระบุตัวตนและข้อมูลทางการเงิน ไฟล์เหล่านั้นถูกประมวลผลบนอุปกรณ์ของคุณเพื่อให้คุณจัดระเบียบได้ เราไม่รวบรวมไฟล์เหล่านั้น เราไม่โอนไฟล์เหล่านั้นออกนอกอินโดนีเซีย และเราไม่โอนไฟล์เหล่านั้นให้ผู้ให้สินเชื่อ การโอนไฟล์เกิดขึ้นก็ต่อเมื่อคุณเองส่งออกหรือแชร์ไฟล์</p>
+  <p>ข้อมูลโฆษณาที่อธิบายไว้ในข้อ 6 อาจถูกประมวลผลโดย Google นอกอินโดนีเซียเมื่อเวอร์ชันฟรีร้องขอโฆษณา การประมวลผลนั้นเป็นไปตามตัวเลือกการติดตามและตัวเลือกความยินยอมสำหรับโฆษณาของคุณ คุณปฏิเสธได้ LoanSnug Pro ไม่ร้องขอโฆษณา ข้อนี้ไม่ได้ระบุว่าการประเมินหรือการยื่นเรื่องเกี่ยวกับการโอนข้ามพรมแดนได้ดำเนินการเสร็จแล้ว</p>
+  <p>คุณอาจขอให้ได้รับแจ้ง เข้าถึง แก้ไข ลบ ถอนความยินยอม คัดค้าน เลื่อนหรือจำกัดการประมวลผล และขอรับสำเนาในกรณีที่กฎหมายให้สิทธินั้น คุณอาจร้องเรียนต่อหน่วยงานที่รับผิดชอบการคุ้มครองข้อมูลส่วนบุคคลในอินโดนีเซียและแสวงหาการเยียวยาที่กฎหมายอนุญาตด้วย โปรดติดต่อเราก่อนที่ <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> เราตอบภายในระยะเวลาที่กฎหมายอินโดนีเซียกำหนดสำหรับคำขอที่ถูกต้อง หน้านี้ไม่ได้ระบุชื่อเจ้าหน้าที่คุ้มครองข้อมูลสำหรับอินโดนีเซีย</p>
+
+  <h2 id="th-other">17. ภูมิภาคอื่น</h2>
+  <p>หากคุณอาศัยอยู่ในแคนาดา (รวมถึงตามกฎหมายของรัฐบาลกลางหรือกฎหมายความเป็นส่วนตัวของควิเบก) บราซิล เม็กซิโก อาร์เจนตินา ชิลี ออสเตรเลีย นิวซีแลนด์ ญี่ปุ่น เกาหลีใต้ สิงคโปร์ ไทย อินเดีย ฟิลิปปินส์ มาเลเซีย อิสราเอล ตุรกี สหรัฐอาหรับเอมิเรตส์ ซาอุดีอาระเบีย แอฟริกาใต้ ไนจีเรีย เคนยา หรือที่อื่นใดที่มีกฎหมายความเป็นส่วนตัว คุณอาจใช้ตัวเลือกในข้อ 12 ได้ อินโดนีเซียอธิบายไว้ในข้อ 16 สิทธิในท้องถิ่นที่เข้มงวดกว่า กำหนดเวลาที่สั้นกว่า หรือหน่วยงานในท้องถิ่น ยังคงมีผลใช้บังคับ หน้าหน่วยงานที่เป็นประโยชน์ ได้แก่ <a href="https://www.priv.gc.ca" rel="noopener noreferrer">Office of the Privacy Commissioner of Canada</a>, <a href="https://www.gov.br/anpd" rel="noopener noreferrer">ANPD</a> ของบราซิล และ <a href="https://www.oaic.gov.au" rel="noopener noreferrer">OAIC</a> ของออสเตรเลีย</p>
+  <p>ในจีนแผ่นดินใหญ่ เอกสารยังคงอยู่บนอุปกรณ์และไม่ถูกอัปโหลดถึงเรา หากกฎหมายจีนกำหนดให้ต้องมีความยินยอมแยกต่างหากหรือขั้นตอนในท้องถิ่นก่อนที่ข้อมูลโฆษณาจะถูกประมวลผลนอกจีนแผ่นดินใหญ่ เราจะปฏิบัติตามข้อกำหนดนั้น ซึ่งอาจหมายความว่าแอปไม่ร้องขอโฆษณา คุณยังปฏิเสธการติดตามหรือใช้ LoanSnug Pro ได้ด้วย</p>
+  <p>เรายังไม่ได้แต่งตั้งตัวแทนในท้องถิ่น เจ้าหน้าที่คุ้มครองข้อมูล หรือเจ้าหน้าที่ข้อมูล และเรายังไม่ได้ระบุหมายเลขทะเบียน เว้นแต่ข้อ 1 จะระบุไว้ นโยบายนี้ไม่ได้อ้างว่าการยื่นเรื่องที่ประเทศใดประเทศหนึ่งกำหนดได้ดำเนินการแล้ว หากกฎหมายกำหนดให้ต้องมีขั้นตอนนั้นก่อนที่จะเสนอแอปที่นั่น ผู้ขายจะดำเนินการให้เสร็จ หรือหยุดเสนอแอปที่นั่น ก่อนที่จะอาศัยนโยบายนี้ในที่แห่งนั้น</p>
+
+  <h2 id="th-children">18. เด็ก</h2>
+  <p>LoanSnug เป็นเครื่องมือสำหรับเตรียมเอกสารสินเชื่อ มีไว้สำหรับผู้ใหญ่ ไม่ได้มุ่งเป้าไปที่เด็กอายุต่ำกว่า 13 ปี หรือต่ำกว่า 16 ปีในกรณีที่เป็นอายุที่เกี่ยวข้อง และเราไม่รวบรวมข้อมูลส่วนบุคคลจากเด็กเหล่านั้นโดยรู้เห็น เครื่องมือโฆษณากำหนดค่าบนพื้นฐานว่าผู้ใช้ไม่ใช่เด็ก</p>
+  <p>หากคุณอายุต่ำกว่า 18 ปี หรือต่ำกว่าอายุบรรลุนิติภาวะในที่ที่คุณอาศัยอยู่ อย่าใช้แอป หากคุณเชื่อว่าเด็กส่งข้อมูลส่วนบุคคลถึงเรา ให้ส่งอีเมลถึง <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> และเราจะลบข้อมูลนั้น</p>
+
+  <h2 id="th-transfers">19. การโอนข้อมูลระหว่างประเทศ</h2>
+  <p>เราไม่ได้ดำเนินการเซิร์ฟเวอร์ที่รับเอกสารของคุณ ดังนั้นเราจึงไม่โอนเอกสารเหล่านั้นข้ามพรมแดน</p>
+  <p>Google และ Apple อาจประมวลผลข้อมูลโฆษณา ข้อมูลการซื้อ และการสำรองข้อมูลอุปกรณ์ในสหรัฐอเมริกาและประเทศอื่นๆ มาตรการป้องกันของพวกเขาอาจรวมถึงการตัดสินว่ามีความเพียงพอ ข้อสัญญามาตรฐาน ภาคผนวกการโอนข้อมูลระหว่างประเทศของสหราชอาณาจักร และเครื่องมือที่คล้ายกันที่พวกเขาเสนอ นโยบายความเป็นส่วนตัวของพวกเขา ซึ่งมีลิงก์ไว้ข้างต้นและที่ <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">นโยบายความเป็นส่วนตัวของ Apple</a> อธิบายการโอนเหล่านั้น ข้อความที่ส่งไปที่ <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> ดำเนินการโดย Google ซึ่งให้บริการกล่องจดหมายนั้น และอาจถูกเก็บไว้นอกประเทศของคุณ นโยบายนี้ไม่ได้ระบุว่าการประเมินหรือการยื่นเรื่องเกี่ยวกับการโอนได้ดำเนินการเสร็จแล้วสำหรับทุกประเทศที่สามารถติดตั้งแอปได้ ในกรณีที่กฎหมายของคุณกำหนดให้ต้องมีความยินยอมแยกต่างหากก่อนที่ข้อมูลโฆษณาจะออกจากประเทศของคุณ ให้ปฏิเสธการติดตามและความยินยอมสำหรับโฆษณา LoanSnug Pro ไม่ร้องขอโฆษณา จึงไม่เริ่มการโอนนั้น</p>
+
+  <h2 id="th-page">20. หน้าเว็บนี้</h2>
+  <p>หน้านี้ไม่แสดงโฆษณาและไม่ใช้เครื่องมือวิเคราะห์ ไม่ตั้งค่าคุกกี้ติดตาม หากคุณเปลี่ยนภาษา หน้านี้จะเก็บ <code>en</code>, <code>vi</code>, <code>id</code>, <code>th</code>, <code>ar</code>, <code>es</code> หรือ <code>pt</code> ในที่เก็บข้อมูลภายในเครื่องบนอุปกรณ์ของคุณ เพื่อให้เปิดเป็นภาษานั้นในครั้งถัดไป ค่านั้นบันทึกเฉพาะตัวเลือกภาษา เป็นสิ่งเดียวที่หน้านี้เก็บ การบล็อกที่เก็บข้อมูลภายในเครื่องไม่ได้บล็อกหน้านี้ แต่แต่ละภาษาจะใช้งานได้โดยไม่มีตัวเลือกที่บันทึกไว้</p>
+
+  <h2 id="th-changes">21. การเปลี่ยนแปลง</h2>
+  <p>หากเราเปลี่ยนนโยบายนี้ เราจะอัปเดตวันที่ที่ด้านบนและโพสต์เวอร์ชันใหม่ที่ที่อยู่นี้ เนื่องจากไม่มีบัญชี เราจึงไม่สามารถส่งอีเมลถึงผู้ใช้ทุกคนได้ หน้าจอความเป็นส่วนตัวของแอปมีลิงก์ไปยังหน้านี้เมื่อมีการกำหนดค่าลิงก์ไว้ ในกรณีที่การใช้งานใหม่ต้องได้รับความยินยอม เราจะขอก่อนการใช้งานนั้น ในกรณีที่กฎหมายกำหนดให้ต้องแจ้งก่อนที่การเปลี่ยนแปลงจะมีผล วันที่ใหม่จะเป็นการแจ้งนั้น</p>
+
+  <h2 id="th-contact">22. การติดต่อและการร้องเรียน</h2>
+  <p>ส่งอีเมลถึง <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> โปรดอธิบายสิทธิที่คุณต้องการใช้และประเทศที่คุณอาศัยอยู่ นอกจากนี้ยังใช้ที่อยู่ไปรษณีย์ได้ หากหน้า App Store แสดงที่อยู่ไว้สำหรับผู้ขายรายนี้ คุณอาจร้องเรียนต่อหน่วยงานที่ระบุไว้สำหรับภูมิภาคของคุณในนโยบายนี้ และอาจยื่นข้อเรียกร้องในกรณีที่กฎหมายอนุญาต รวมถึงต่อศาลในที่อยู่อาศัยของคุณเมื่อกฎหมายคุ้มครองผู้บริโภคให้สิทธินั้นแก่คุณ</p>
+  <p>ข้อกำหนดการใช้งานอธิบายใบอนุญาต การซื้อ และขอบเขตของสิ่งที่แอปเป็น ข้อกำหนดนั้นไม่ได้ลดสิทธิที่นโยบายนี้ให้แก่คุณภายใต้กฎหมายความเป็นส่วนตัวที่เป็นกฎหมายบังคับ</p>
+</div>
+
+<div data-lang="ar" dir="rtl">
+  <p class="meta">ساري اعتبارًا من 15 نوفمبر 2026 · آخر تحديث 15 نوفمبر 2026</p>
+  <h1>سياسة الخصوصية</h1>
+  <div class="callout"><p><strong>ترجمة.</strong> تُقدَّم هذه النسخة العربية لتسهيل القراءة عليك. إذا اختلف تفسيرها عن النص الإنجليزي، فيسود النص الإنجليزي. وإذا اشترط قانون إلزامي في المكان الذي تقيم فيه نتيجة مختلفة، فيظل ذلك القانون سارياً عليك.</p></div>
+  <p>توضح هذه السياسة كيف يتعامل تطبيق LoanSnug على iPhone وiPad مع المعلومات. وقد كُتبت للأشخاص في أي مكان يُعرض فيه التطبيق. وإذا منحك قانون في المكان الذي تقيم فيه حماية أقوى، فتسري عليك تلك الحماية الأقوى.</p>
+  <p>تعني عبارات «LoanSnug» و«نحن» و«لنا» miao Yu، وهو المطوّر الفرد الذي يقدّم LoanSnug. وتعني «أنت» الشخص الذي يستخدمه. النص الإنجليزي هو النسخة المعتمدة من هذه السياسة. وأي لغة أخرى هي ترجمة لتسهيل قراءة السياسة. وإذا اختلفت الترجمة عن النص الإنجليزي، فيسود النص الإنجليزي. وإذا اشترط قانون إلزامي في المكان الذي تقيم فيه نتيجة مختلفة، فيظل ذلك القانون سارياً عليك.</p>
+
+  <div class="summary">
+    <article><h3>ملفاتك تبقى على جهازك.</h3><p>لا يوجد في LoanSnug حسابات مستخدمين ولا خوادم خاصة به. لا نرفع مستنداتك، ولا نتلقى ملفاتك أو ما فيها.</p></article>
+    <article><h3>الفحوصات تُجرى على الجهاز.</h3><p>يجري التعرّف على النص وقراءة التواريخ وفحوصات جودة الملفات على iPhone أو iPad لديك. ولا يُحفظ النص المُتعرَّف عليه نفسه.</p></article>
+    <article><h3>الإعلانات منفصلة عن مستنداتك.</h3><p>تعرض النسخة المجانية إعلانات من Google AdMob. لا نعطي Google مستنداتك ولا التفاصيل المقروءة منها. ويزيل LoanSnug Pro الإعلانات.</p></article>
+    <article><h3>يمكنك الحذف.</h3><p>احذف مستندًا، أو كل شيء، في التخزين. ويؤدي حذف التطبيق إلى إزالة بياناته من ذلك الجهاز.</p></article>
+  </div>
+
+  <nav class="toc card" aria-label="المحتويات">
+    <strong>المحتويات</strong>
+    <ol>
+      <li><a href="#ar-who">من نحن</a></li>
+      <li><a href="#ar-scope">ما الذي تغطيه هذه السياسة</a></li>
+      <li><a href="#ar-app">ماذا يفعل التطبيق</a></li>
+      <li><a href="#ar-ondevice">المعلومات التي تبقى على جهازك</a></li>
+      <li><a href="#ar-leaves">متى يمكن أن تغادر المعلومات جهازك</a></li>
+      <li><a href="#ar-ads">الإعلانات والتتبع والموافقة</a></li>
+      <li><a href="#ar-permissions">أذونات الجهاز</a></li>
+      <li><a href="#ar-bases">الأغراض والأسس القانونية</a></li>
+      <li><a href="#ar-sensitive">المعلومات الحساسة</a></li>
+      <li><a href="#ar-retention">مدة الاحتفاظ وكيفية الحذف</a></li>
+      <li><a href="#ar-security">الأمان</a></li>
+      <li><a href="#ar-rights">خياراتك وحقوقك</a></li>
+      <li><a href="#ar-us">الولايات المتحدة</a></li>
+      <li><a href="#ar-eu">المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا</a></li>
+      <li><a href="#ar-vn">فيتنام</a></li>
+      <li><a href="#ar-indonesia">إندونيسيا</a></li>
+      <li><a href="#ar-other">مناطق أخرى</a></li>
+      <li><a href="#ar-children">الأطفال</a></li>
+      <li><a href="#ar-transfers">عمليات النقل الدولية</a></li>
+      <li><a href="#ar-page">صفحة الويب هذه</a></li>
+      <li><a href="#ar-changes">التغييرات</a></li>
+      <li><a href="#ar-contact">التواصل والشكاوى</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="ar-who">1. من نحن</h2>
+  <table>
+    <tr><th>المشغّل</th><td>miao Yu، مطوّر فرد، وبائع LoanSnug</td></tr>
+    <tr><th>التطبيق</th><td>LoanSnug لأجهزة iPhone وiPad (معرّف حزمة Apple <code>com.yumiao.LoanSnug</code>)</td></tr>
+    <tr><th>البريد الإلكتروني</th><td><a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. هذا العنوان جزء من هذه السياسة. وصندوق البريد توفّره Google.</td></tr>
+    <tr><th>العنوان البريدي</th><td>العنوان البريدي المعروض لهذا البائع في صفحة التطبيق على Apple App Store، إن كانت تلك الصفحة تعرض عنوانًا. وهذا العنوان، عند عرضه، جزء من هذه السياسة. ولا تذكر هذه الصفحة عنوانًا مختلفًا.</td></tr>
+    <tr><th>الشروط ذات الصلة</th><td>شروط الاستخدام. النص نفسه موجود في التطبيق ضمن الإعدادات ← الخصوصية والأمان ← شروط الاستخدام.</td></tr>
+  </table>
+  <p>بالنسبة للأشخاص في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا، فإن المشغّل هو المتحكم في أي بيانات شخصية يتلقاها فعليًا، مثل رسالة بريد إلكتروني ترسلها إلينا. ولا تذكر هذه الصفحة ممثلًا في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا، ولا تذكر مسؤولًا عن حماية البيانات. وإذا اشترط القانون أحد هذين التعيينين قبل عرض التطبيق على الأشخاص هناك، فسيجري miao Yu هذا التعيين أو يتوقف عن عرض التطبيق هناك. وإلى أن يُدرج تعيين في القسم 1، راسل <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. وبالنسبة لبيانات الإعلانات، فإن Google متحكم مستقل. وبالنسبة للمدفوعات والنسخ الاحتياطية للجهاز، فإن Apple متحكم مستقل. والجهات التي قد تتلقى بيانات شخصية هي: Google، التي توفر صندوق بريد الدعم، إذا راسلت <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>؛ وApple، بالنسبة لعملية الشراء ونظام التشغيل ونسخة احتياطية للجهاز تسمح بها؛ وGoogle، بالنسبة للإعلانات في النسخة المجانية. ويتلقى الشخص الذي تصدّر له ملفًا أو تشاركه معه الملف منك. أما محتويات المستندات التي تبقى على جهازك فأنت من يحتفظ بها. ولا يمكننا الوصول إليها. وحيث يظل القانون يعتبر مزوّد تطبيق يعمل على الجهاز مسؤولًا عن تلك المعالجة، فإن الغرض الوحيد هو الميزة التي اخترتها، والتخزين هو الجهاز، وتستخدم أدوات الحذف والتصدير والإعدادات داخل التطبيق لممارسة حقوقك.</p>
+
+  <h2 id="ar-scope">2. ما الذي تغطيه هذه السياسة</h2>
+  <p>تغطي تطبيق LoanSnug، وصفحة سياسة الخصوصية هذه. وتسري أينما كان التطبيق متاحًا على App Store، بما في ذلك الولايات المتحدة وفيتنام وإندونيسيا والمنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا وغيرها من المتاجر.</p>
+  <p>قوائم المستندات داخل التطبيق مُعدّة حاليًا للولايات المتحدة وفيتنام وإندونيسيا. ويمكنك مع ذلك تثبيت التطبيق في بلد آخر. وممارسات الخصوصية في هذه الصفحة هي الممارسات التي نستخدمها في كل بلد يُعرض فيه التطبيق. وحيث يكون قانونك المحلي أشد صرامة، نتبع القاعدة الأشد صرامة من أجلك.</p>
+  <p>تسري الحدود نفسها في كل بلد ومنطقة يُعرض فيهما التطبيق. فلا نأخذ مستنداتك إلى خادم لنا، ولا نبيعها، ولا نستخدمها لاختيار الإعلانات، ولا نتخذ قرارًا بالإقراض. ولا يلزمك أن تعطينا بيانات شخصية لاستخدام أدوات المستندات، لأن هذه الأدوات تعمل على جهازك. ولا تتنازل هذه السياسة عن أي اشتراط محلي بوجود ممثل، أو تسجيل لدى جهة، أو موافقة منفصلة قبل أن تغادر بيانات الإعلانات بلدك، ولا تذكر أن أي خطوة من هذا القبيل قد استُكملت بالفعل ما لم يُدرجها القسم 1. ويمكنك رفض التتبع والموافقة على الإعلانات. ولا يطلب LoanSnug Pro إعلانات.</p>
+
+  <h2 id="ar-app">3. ماذا يفعل التطبيق</h2>
+  <p>يساعدك LoanSnug على تنظيم المستندات التي قد تحتاجها لطلب قرض: الهوية والعمل والدخل والأصول والأوراق الخاصة بالقرض والضرائب. ويمكنه مسح الملفات ضوئيًا أو استيرادها، وقراءة التواريخ والجودة الأساسية للملفات على جهازك، وبيان النواقص، وإنشاء حزمة مستندات لتصدّرها بنفسك.</p>
+  <div class="callout"><p>لا يقدّم LoanSnug الطلبات، ولا يتصل بجهة إقراض، ولا يسحب تقرير ائتمان، ولا يقيّم الجدارة الائتمانية، ولا يتحقق من الهوية أو الدخل، ولا يكشف المستندات المزوّرة. والنتيجة تصف كيف جرى تنظيم ملفاتك وما رصدته الفحوصات على الجهاز. وهي ليست قرار إقراض.</p></div>
+
+  <h2 id="ar-ondevice">4. المعلومات التي تبقى على جهازك</h2>
+  <p>يُخزَّن ما يلي في وحدة التخزين الخاصة بالتطبيق على iPhone أو iPad لديك. ولا نتلقاه.</p>
+  <h3>المستندات التي تضيفها</h3>
+  <p>يمكنك المسح الضوئي بالكاميرا، أو اختيار صور، أو استيراد ملفات. ويحفظ التطبيق نسخة. وقد تحتوي هذه الملفات على محتوى شديد الحساسية، لأنك أنت من يختارها: مستند هوية مصوّر، أو كشف حساب مصرفي، أو مستند راتب، أو مستند ضريبي، أو ورقة مشابهة. ويبقى الملف الأصلي على الجهاز حتى تحذفه.</p>
+  <h3>التفاصيل التي تكتبها</h3>
+  <p>قد يشمل التحضير اسمًا وبلدًا ونوع القرض والغرض وتاريخًا مخططًا وفئات مصادر الدخل وتكرار الدفع وخيارات قائمة المراجعة وأسماء عناصر قائمة المراجعة التي تضيفها ولقبًا للبنك واسمًا اختياريًا للبنك وملاحظات. ويطلب التطبيق لقبًا، لا رقم حساب. والملاحظات نص حر. لا تضع أرقام هوية أو أرقام حسابات في الملاحظات إذا كنت لا تريد تخزينها حتى على الجهاز.</p>
+  <h3>ما يحفظه الفحص على الجهاز</h3>
+  <p>يمكن للتطبيق حفظ التواريخ التي قرأها (بما في ذلك تاريخ انتهاء الصلاحية أو شهر كشف الحساب أو السنة الضريبية)، ونتائج جودة الملف، وعدد الصفحات، وحجم الملف، وبصمة (هاش) للملف، وبصمة أحادية الاتجاه للنص المُتعرَّف عليه، وطول ذلك النص. وتساعد البصمة في رصد الملفات المكررة أو غير المقروءة. ولا يُحفظ النص المُتعرَّف عليه نفسه. وقد يحفظ التطبيق أيضًا، على الجهاز فقط، وصفًا رقميًا لمظهر الصفحة الأولى، ليتمكن من ملاحظة صفحة مشابهة. وهذا الوصف ليس نسخة من الصفحة، ولا يُرسل إلينا.</p>
+  <p>إذا وُجد باركود رخصة قيادة أو منطقة قراءة آلية في جواز سفر، فإن التطبيق يستخدمه فقط لقراءة تاريخ انتهاء الصلاحية. أما الحقول الأخرى في ذلك الباركود أو المنطقة، بما فيها رقم المستند، فلا تُحفظ. وكلمة مرور PDF التي تدخلها تُستخدم لإنشاء نسخة غير مقفلة ولا يُحتفظ بها. وكلمة المرور التي تضعها لتصدير تُستخدم لذلك التصدير ولا تُحفظ.</p>
+  <h3>الإعدادات وسجل شراء محلي</h3>
+  <p>يخزّن التطبيق التفضيلات على الجهاز: المظهر، وقفل التطبيق، ومتى يكون القفل مطلوبًا، وما إذا كان التطبيق مغطى في مبدّل التطبيقات، وما إذا كانت المستندات مضمّنة في النسخ الاحتياطية للجهاز، ومفاتيح التذكير، ووقت التذكير، وعدد مرات فتح التطبيق، ومتى جرى النظر آخر مرة في عرض طلب التقييم. كما يخزّن، على الجهاز فقط، ما إذا كان LoanSnug Pro نشطًا، وأي التحضيرات فُتح لها تقرير مفصّل، ورصيد تصدير الحزم غير المستخدم، ومعرّفات معاملات Apple اللازمة لتطبيق عملية الشراء مرة واحدة. ولا يخزّن معرّف Apple الخاص بك ولا رقم بطاقة الدفع.</p>
+
+  <h2 id="ar-leaves">5. متى يمكن أن تغادر المعلومات جهازك</h2>
+  <h3>عندما تصدّر أو تشارك</h3>
+  <p>تغادر المستندات التطبيق عندما تصدّرها أو تطبعها أو تشاركها، مثلًا عبر AirDrop أو Mail أو Files أو تطبيق آخر تختاره. ولا نرى ذلك النقل ولا نختار المستلم. وإذا حميت تصديرًا بكلمة مرور، فيُشفَّر كل ملف PDF بها. أما ملف ZIP للملفات المنفصلة فليس مشفرًا في حد ذاته؛ فشارك كلمة المرور مع الشخص الآخر بنفسك.</p>
+  <h3>النسخ الاحتياطي للجهاز</h3>
+  <p>افتراضيًا، تُضمَّن المستندات في النسخة الاحتياطية للجهاز. وإذا كان النسخ الاحتياطي في iCloud أو نسخ احتياطي على حاسوب مفعّلًا، فقد تخزّن Apple أو ذلك الحاسوب النسخة الاحتياطية. وتدير Apple أو أنت هذه النسخ الاحتياطية، لا LoanSnug. ويمكنك إيقاف ذلك في قفل التطبيق والأمان. وعند إيقافه، تُستبعد المستندات من النسخ الاحتياطية للجهاز وتُفقد إذا استُبدل الجهاز دون نسخة أخرى.</p>
+  <h3>الإعلانات</h3>
+  <p>في النسخة المجانية، قد تتلقى Google بيانات الإعلانات الموصوفة في القسم 6. ولا تشمل هذه البيانات مستنداتك ولا التواريخ والنتائج المقروءة منها.</p>
+  <h3>المشتريات</h3>
+  <p>تُحمَّل المدفوعات على معرّف Apple الخاص بك وتعالجها Apple. وتتلقى Apple تفاصيل الدفع. ونتلقى، على الجهاز، نتيجة عملية الشراء عبر StoreKit. ولا نتلقى رقم بطاقتك.</p>
+  <h3>الرسائل التي ترسلها إلينا</h3>
+  <p>إذا راسلتنا على <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>، فإننا نتلقى كل ما تضعه في تلك الرسالة. لا ترسل مستندات هوية أو أرقام حسابات أو ملفات حساسة أخرى ما لم نكن قد طلبناها لحل مشكلة محددة وقررت أنت إرسالها. وصندوق البريد توفّره Google. ونحذف الرسالة من ذلك الصندوق، أو نزيل المعلومات التي تعرّف بك، خلال 24 شهرًا بعد إغلاق الطلب، ما لم تكن هناك حاجة إلى مدة أطول للوفاء بواجب قانوني أو للتعامل مع نزاع. وقد تبقى نسخة لدى Google وفق قواعد Google نفسها. ويمكنك أن تطلب منا حذف رسالة دعم في وقت أبكر، وسنحذفها من صندوق البريد ما لم يوجب القانون أن نحتفظ بها. وإذا كان من المرجح أن يسبب خرق يتعلق برسالة أرسلتها إلينا ضررًا جسيمًا وكان القانون يوجب الإخطار، فإننا نخطرك والجهة التي يحددها ذلك القانون.</p>
+
+  <h2 id="ar-ads">6. الإعلانات والتتبع والموافقة</h2>
+  <p>تعرض النسخة المجانية إعلانات من Google AdMob: لافتات، وإعلانات موسومة بـ«إعلان» داخل الصفحات، وإعلانات بملء الشاشة عند فواصل التدفق، وإعلانات عند فتح التطبيق، وفيديوهات مكافآت اختيارية. وفيديوهات المكافآت تبدأها أنت. ويمكن أن تفتح مشاهدتها تقريرًا مفصلًا أو تصديرًا واحدًا للحزمة بدلًا من الشراء. ويزيل LoanSnug Pro الإعلانات. ولا يُعرض على مستخدمي Pro طلب التتبع ولا نموذج الموافقة على الإعلانات، لأن التطبيق لا يطلب إعلانات لهم.</p>
+  <p>لتقديم الإعلانات وتأمينها وقياسها، ومن أجل تخصيصها حيث يُسمح بذلك، قد تعالج Google ما يلي:</p>
+  <ul>
+    <li>عنوان IP، وموقع تقريبي مشتق منه؛</li>
+    <li>معرّفات الجهاز ومعرّفات الإعلانات، بما في ذلك معرّف المعلنين فقط إذا سمحت بالتتبع؛</li>
+    <li>التفاعلات مع الإعلانات، والتشخيصات، وإشارات منع الاحتيال؛</li>
+    <li>اختيارك بشأن الموافقة على الإعلانات.</li>
+  </ul>
+  <p>يطلب التطبيق شفافية تتبع التطبيقات (App Tracking Transparency) قبل الموافقة على الإعلانات حيث تشترط Apple ذلك الطلب. وتقول عبارة النظام إن معرّف الإعلانات يُستخدم لعرض إعلانات أكثر صلة وقياس فعاليتها. وإذا سمحت بالتتبع، فقد تستخدم Google ذلك المعرّف لهذه الأغراض. وإذا لم تسمح بالتتبع، فلا يأذن التطبيق باستخدام معرّف الإعلانات. وقد تظل الإعلانات تظهر باستخدام أساليب أكثر محدودية، بما فيها الإعلانات السياقية وSKAdNetwork من Apple، إذا كانت أداة الموافقة من Google تفيد بأنه يجوز طلب الإعلانات. وحيث يلزم نموذج خصوصية، لا يطلب التطبيق إعلانات إلا عندما تسمح بذلك منصة User Messaging Platform من Google.</p>
+  <p>يمكنك تغيير ذلك في أي وقت:</p>
+  <ul>
+    <li>إعدادات iOS ← الخصوصية والأمان ← التتبع، الخاص بـ LoanSnug؛</li>
+    <li>في التطبيق، الإعدادات ← خيارات خصوصية الإعلانات، عندما يظهر ذلك الصف؛</li>
+    <li><a href="https://myadcenter.google.com" rel="noopener noreferrer">My Ad Center</a> من Google؛</li>
+    <li>أو بشراء LoanSnug Pro الذي يزيل الإعلانات.</li>
+  </ul>
+  <p>لا نبيع مستنداتك أو المعلومات الواردة فيها مقابل مال. ولا نستخدم محتويات المستندات لاختيار الإعلانات. وإذا سمحت بإعلانات مخصصة، فقد تستخدم Google وشركاؤها الإعلانيون معرّفات الجهاز والتفاعلات مع الإعلانات لعرض إعلانات عبر التطبيقات والمواقع. وتعتبر بعض قوانين الولايات الأمريكية ذلك «مشاركة» لأغراض الإعلان السلوكي عبر السياقات، أو «بيعًا»، حتى عندما لا يُدفع مال مقابل البيانات. ورفض التتبع، أو استخدام خيارات خصوصية الإعلانات، أو شراء Pro هو طريقتك لإلغاء الاشتراك في ذلك الاستخدام الإعلاني. ولا نقدّم حافزًا ماليًا مقابل السماح بالتتبع. ويُعدّ رفض التتبع، أو رفض نموذج الموافقة على الإعلانات، أو شراء LoanSnug Pro، إلغاءً للاشتراك في البيع وفي المشاركة لأغراض الإعلان السلوكي عبر السياقات، في كل مكان يستخدم هذه المفاهيم. ولا تحتاج إلى حساب لإلغاء الاشتراك.</p>
+  <p>إفصاحات Google موجودة في <a href="https://policies.google.com/privacy" rel="noopener noreferrer">سياسة خصوصية Google</a>، و<a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">كيف تستخدم Google المعلومات من المواقع أو التطبيقات التي تستخدم خدماتها</a>، و<a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer">AdMob وخصوصية المستخدم</a>.</p>
+
+  <h2 id="ar-permissions">7. أذونات الجهاز</h2>
+  <table>
+    <tr><th>الإذن</th><th>متى يُستخدم</th><th>ما نتلقاه</th></tr>
+    <tr><td>الكاميرا</td><td>فقط عندما تمسح مستندًا ضوئيًا.</td><td>لا شيء خارج الجهاز. تُحفظ الصورة الممسوحة في التطبيق.</td></tr>
+    <tr><td>الصور</td><td>تختار الصور في أداة الاختيار الخاصة بالنظام. ولا يطلب التطبيق مكتبتك كاملة.</td><td>فقط الصور التي تحددها، وتُحفظ في التطبيق.</td></tr>
+    <tr><td>الملفات</td><td>تستورد ملفًا تختاره.</td><td>ذلك الملف، ويُحفظ في التطبيق.</td></tr>
+    <tr><td>Face ID أو Touch ID أو رمز المرور</td><td>فقط إذا شغّلت قفل التطبيق.</td><td>النجاح أو الفشل. وتبقى الصور والقوالب البيومترية مع الجهاز. ولا نتلقاها أبدًا.</td></tr>
+    <tr><td>الإشعارات</td><td>إذا سمحت بالتذكيرات.</td><td>لا يُرسل إلينا شيء. تُجدول التذكيرات على الجهاز. ولا يتضمن نصها اسمك أو رقم حساب أو مبلغًا. وقد يذكر تذكير انتهاء الصلاحية نوع المستند.</td></tr>
+    <tr><td>التتبع</td><td>النسخة المجانية، لكي يمكن قياس الإعلانات وجعلها أكثر صلة إذا سمحت بذلك.</td><td>لا نتلقى معرّف الإعلانات على خادم لنا. وقد تتلقاه Google إذا سمحت بالتتبع.</td></tr>
+    <tr><td>الشبكة</td><td>الإعلانات، وApp Store، وأي طريقة مشاركة تختارها تحتاج إلى اتصال.</td><td>موصوفة في القسمين 5 و6. وتنظيم المستندات لا يتطلب حسابًا.</td></tr>
+  </table>
+
+  <h2 id="ar-bases">8. الأغراض والأسس القانونية</h2>
+  <p>حيث ينطبق GDPR أو UK GDPR أو قانون مماثل، فإننا نعتمد على الأسس التالية فيما يخص البيانات الشخصية التي نعالجها فعليًا. أما المستندات الموجودة على الجهاز التي لا نتلقاها أبدًا فهي موصوفة أعلاه لكي تفهم التطبيق؛ وهي تحت سيطرتك على جهازك.</p>
+  <table>
+    <tr><th>الغرض</th><th>الأساس</th></tr>
+    <tr><td>عرض التطبيق، وحفظ عملك على الجهاز، وتقديم ميزة تطلبها</td><td>العقد، للخدمة التي تطلبها. وتبقى المعالجة على الجهاز على الجهاز.</td></tr>
+    <tr><td>الإعلانات المخصصة واستخدام معرّف الإعلانات</td><td>الموافقة. ويمكنك رفضها أو سحبها.</td></tr>
+    <tr><td>تقديم إعلانات محدود، والأمان ومنع الاحتيال حيث لا تُشترط الموافقة</td><td>المصالح المشروعة في تشغيل نسخة مجانية مدعومة بالإعلانات بأمان. ويمكنك الاعتراض حيث يسمح القانون.</td></tr>
+    <tr><td>التذكيرات الاختيارية، والتضمين الاختياري في نسخة احتياطية للجهاز، وقفل التطبيق</td><td>الموافقة أو خطوات تتخذها على الجهاز. ويمكنك إيقاف كل منها.</td></tr>
+    <tr><td>قراءة رسالة بريد إلكتروني ترسلها إلينا والرد عليها، والاحتفاظ بها حيث يشترط القانون</td><td>العقد، أو المصالح المشروعة، أو التزام قانوني، بحسب الرسالة.</td></tr>
+    <tr><td>المشتريات</td><td>العقد، وتنفّذه Apple بموجب شروط Apple.</td></tr>
+  </table>
+  <p>لا نتخذ قرارًا يترتب عليه أثر قانوني أو أثر مماثل مهم بشأن قرض بوسائل آلية. ولا يقرر التطبيق ما إذا كنت مؤهلًا للحصول على ائتمان.</p>
+
+  <h2 id="ar-sensitive">9. المعلومات الحساسة</h2>
+  <p>قد يحتوي الملف الذي تستورده على معلومات تعتبرها قوانين الخصوصية حساسة: معرّف حكومي، أو رقم حساب كامل، أو تفاصيل مالية، أو تفاصيل ضريبية، أو صورة وجه على مستند هوية. ويقع ذلك المحتوى في الملف على جهازك. ولا نطلب منك كتابة رقم ضمان اجتماعي أو رقم هوية وطنية آخر، أو رقم حساب مصرفي، أو مبلغ دخل، أو درجة ائتمانية، أو معدل فائدة.</p>
+  <p>لا نستخدم تلك الملفات لبناء ملف تعريفي، ولا ندرّب نموذجًا عليها. وFace ID، عندما تشغّل قفل التطبيق، يتولاه نظام التشغيل.</p>
+  <p>قد يكون معرّف الإعلانات والمعرّفات الدقيقة المستخدمة للإعلان عبر السياقات معلومات شخصية «حساسة» بموجب بعض قوانين الولايات الأمريكية. ولا نستخدم ذلك المعرّف ما لم تسمح بالتتبع. ويمكنك الرفض.</p>
+
+  <h2 id="ar-retention">10. مدة الاحتفاظ وكيفية الحذف</h2>
+  <ul>
+    <li>تبقى المستندات والتحضيرات والملاحظات والنتائج على الجهاز والإعدادات على الجهاز حتى تحذفها، أو حتى تحذف التطبيق.</li>
+    <li>في التطبيق، يمكن للتخزين حذف المستندات. وحذف تحضير يزيل ذلك التحضير. وحذف التطبيق يزيل بيانات التطبيق من ذلك الجهاز.</li>
+    <li>قد تبقى نسخة في نسخة احتياطية على iCloud أو على حاسوب أُنشئت بينما كان خيار «تضمين المستندات في النسخ الاحتياطية للجهاز» مفعّلًا. احذف تلك النسخة الاحتياطية عبر Apple أو حاسوبك إذا أردت إزالتها. ولا يمكننا حذفها، لأننا لا نحتفظ بها.</li>
+    <li>يمكن استعادة LoanSnug Pro من معرّف Apple الخاص بك عبر استعادة المشتريات. ويُخزَّن فتح التقرير المفصّل المدفوع ورصيد تصدير الحزمة المدفوع لذلك الجهاز. ولا تستعيدهما Apple بعد حذفك التطبيق، ما لم تستعد نسخة احتياطية للجهاز بيانات التطبيق. وعمليات الفتح المكتسبة بمشاهدة الإعلانات تُخزَّن على الجهاز فقط وليست مشتريات.</li>
+    <li>تحتفظ Google ببيانات الإعلانات وفق قواعد الاحتفاظ الخاصة بـ Google. وتحتفظ Apple بسجلات الشراء وفق قواعد Apple. ولا يمكننا حذف تلك النسخ نيابة عنهما. استخدم روابط Google وApple في هذه السياسة لتقديم طلب إليهما.</li>
+    <li>تُحفظ رسائل الدعم الإلكترونية فقط للمدة الموصوفة في القسم 5.</li>
+  </ul>
+  <p>لا يوجد حساب LoanSnug ليُحذف. وقواعد حذف الحسابات التي تنطبق على التطبيقات ذات الحسابات لا تُنشئ هنا حسابًا.</p>
+
+  <h2 id="ar-security">11. الأمان</h2>
+  <p>تُخزَّن ملفات المستندات بحماية كاملة للملفات، بحيث يُبقيها iOS مشفّرة وغير متاحة أثناء قفل الجهاز. وقفل التطبيق اختياري ويستخدم Face ID أو Touch ID أو رمز مرور الجهاز. وإخفاء محتوى التطبيق في مبدّل التطبيقات مفعّل ما لم توقفه. وكلمات المرور التي تكتبها لملف PDF لا تُحفظ.</p>
+  <p>لا توجد طريقة مثالية. وأنت المسؤول عن رمز مرور جهازك، وعمّن يمكنه فتح الجهاز، وعن الأشخاص الذين تشاركهم ملفًا. ولا يمكننا إعادة تعيين رمز مرور جهاز منسي، ولا يمكننا استرداد ملف بعد حذفه، لأننا لا نحتفظ بنسخة.</p>
+
+  <h2 id="ar-rights">12. خياراتك وحقوقك</h2>
+  <p>بحسب المكان الذي تقيم فيه، قد يكون لك الحق في المعرفة والوصول والتصحيح والحذف والحصول على نسخة وتقييد المعالجة أو الاعتراض عليها وسحب الموافقة وإلغاء الاشتراك في البيع أو المشاركة لأغراض الإعلان الموجّه وإلغاء الاشتراك في أنواع معينة من التنميط والطعن في الرفض. ولن يُميَّز ضدك بسبب ممارسة حق في الخصوصية. وهذه الحقوق ليست مطلقة. وقد يقيّدها القانون.</p>
+  <p>ولأننا لا نتلقى مستنداتك، فإن الأدوات المباشرة موجودة على الجهاز:</p>
+  <ul>
+    <li>الوصول والحصول على نسخة بفتح الملف أو تصديره؛</li>
+    <li>تصحيح تاريخ أو اسم أو ملاحظات في التطبيق؛</li>
+    <li>حذف مستند أو تحضير أو التطبيق؛</li>
+    <li>سحب الموافقة على التتبع أو الإعلانات أو الإشعارات أو التضمين في النسخ الاحتياطية أو قفل التطبيق في الإعدادات الموصوفة أعلاه.</li>
+  </ul>
+  <p>وبالنسبة للبيانات الشخصية التي أرسلتها إلينا، راسل <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. وقد نحتاج إلى معلومات كافية للعثور على الرسالة، وقد نرفض طلبًا لا يوجب القانون علينا تلبيته. ونُقرّ باستلام الطلب الذي يمكننا تحديده دون تأخير غير مبرر. وحيث يحدد قانونك مهلة، بما في ذلك مهلة 72 ساعة لطلب صحيح بموجب القواعد الفيتنامية، فإننا نتبع تلك المهلة. وحيث لا يحدد قانونك مهلة أقصر، فإننا نهدف إلى إتمام الطلب خلال 30 يومًا. ولا نمدد تلك المدة إلا حيث يسمح القانون، ونخبرك إذا فعلنا.</p>
+  <p>يمكنك استخدام وكيل مفوّض حيث يسمح قانونك بذلك. وقد نطلب من الوكيل إثباتًا، وقد نؤكد الطلب معك.</p>
+
+  <h2 id="ar-us">13. الولايات المتحدة</h2>
+  <p>هذا القسم إشعار لسكان الولايات التي لديها قوانين لخصوصية المستهلك، بما فيها كاليفورنيا وكولورادو وكونيتيكت وفيرجينيا ويوتا وتكساس وأوريغون ومونتانا وولايات أخرى تعتمد قواعد مماثلة. وهو يكمّل بقية هذه السياسة.</p>
+  <table>
+    <tr><th>الفئة</th><th>ما الذي يحدث</th><th>هل نبيعها أو نشاركها؟</th></tr>
+    <tr><td>المعرّفات، مثل عنوان IP أو معرّف الإعلانات</td><td>تعالجها Google عندما تطلب النسخة المجانية إعلانًا. ويُستخدم معرّف الإعلانات فقط إذا سمحت بالتتبع. ويبقى رمز التحضير المحلي على الجهاز.</td><td>لا نبيعها مقابل مال. وقد تكون الإعلانات المخصصة من Google «مشاركة» أو «بيعًا» بموجب قانون الولاية إذا سمحت بها. ألغِ الاشتراك كما هو موصوف في القسم 6.</td></tr>
+    <tr><td>المعلومات التجارية</td><td>تعالج Apple الدفع. ويخزّن التطبيق عملية الفتح على الجهاز.</td><td>لا.</td></tr>
+    <tr><td>نشاط الإنترنت أو الشبكة</td><td>قد تعالج Google التفاعلات مع الإعلانات والتشخيصات.</td><td>خيار إلغاء الاشتراك نفسه كما في المعرّفات.</td></tr>
+    <tr><td>الموقع الجغرافي التقريبي</td><td>قد تستخلص Google موقعًا تقريبيًا من عنوان IP لتقديم الإعلانات وقياسها. ولا يستخدم التطبيق GPS لهذا الغرض.</td><td>خيار إلغاء الاشتراك نفسه كما في المعرّفات.</td></tr>
+    <tr><td>محتوى العميل الذي تستورده، بما في ذلك المستندات المالية ومستندات الهوية والتوظيف؛ والمعلومات الصوتية أو المرئية أو المشابهة في مسح ضوئي؛ والمعلومات المهنية في خطاب تستورده</td><td>يُخزَّن على الجهاز. ولا يُرسل إلينا.</td><td>لا.</td></tr>
+    <tr><td>المعلومات الشخصية الحساسة في تلك الملفات، ومعرّف الإعلانات إذا اعتبرته ولاية حساسًا</td><td>يبقى محتوى الملفات على الجهاز. ويُستخدم معرّف الإعلانات فقط بإذن التتبع.</td><td>لا نبيع محتوى الملفات. ألغِ الاشتراك في استخدام معرّف الإعلانات برفض التتبع.</td></tr>
+    <tr><td>الاستنتاجات</td><td>لا ننشئ ملفات تعريفية عن ائتمانك أو صحتك أو تفضيلاتك من مستنداتك.</td><td>لا.</td></tr>
+  </table>
+  <p>لا نستخدم المعلومات الشخصية الحساسة ولا نفصح عنها لأغراض تمنح سكان كاليفورنيا حقًا منفصلًا في «تقييد استخدام المعلومات الشخصية الحساسة» يتجاوز إلغاء الاشتراك في الإعلانات أعلاه. ولا نشارك معلومات شخصية مع أطراف ثالثة لأغراض تسويقها المباشر الخاص بها بطريقة تستوجب إفصاح Shine the Light في كاليفورنيا. ولا نبيع أو نشارك عن علم معلومات شخصية لأي شخص دون 16 عامًا.</p>
+  <p>يجوز لسكان كاليفورنيا طلب الوصول إلى المعلومات الشخصية التي جمعناها أو حذفها، ويجوز لهم تصحيح المعلومات الشخصية غير الدقيقة. ولأننا لا نجمع محتويات المستندات، فإن هذه الطلبات تُعالج كما هو موصوف في القسم 12. وهذه السياسة هي إشعارنا عند الجمع.</p>
+
+  <h2 id="ar-eu">14. المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا</h2>
+  <p>يجوز لك أن تطلب منا إنفاذ الحقوق الواردة في القسم 12، بما في ذلك الحق في تقديم شكوى إلى سلطة إشرافية. وتنشر <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" rel="noopener noreferrer">European Data Protection Board</a> قائمة بسلطات المنطقة الاقتصادية الأوروبية. وفي المملكة المتحدة، السلطة هي <a href="https://ico.org.uk" rel="noopener noreferrer">Information Commissioner’s Office</a>. وفي سويسرا، هي مفوّض حماية البيانات والمعلومات الاتحادي.</p>
+  <p>يجوز لك سحب الموافقة في أي وقت. ولا يؤثر السحب على المعالجة التي كانت مشروعة قبل السحب. ويجوز لك الاعتراض على المعالجة المستندة إلى المصالح المشروعة. وحيث نعتمد على الموافقة للإعلانات المخصصة، فإن رفض الموافقة لا يمنعك من استخدام أدوات المستندات. وقد يغيّر ما إذا كانت تُعرض إعلانات مخصصة، أو أي إعلانات.</p>
+  <p>وإذا عيّنّا لاحقًا ممثلًا في الاتحاد الأوروبي أو المملكة المتحدة، فسنُدرج اسمه وبيانات التواصل معه في القسم 1.</p>
+
+  <h2 id="ar-vn">15. فيتنام</h2>
+  <p>إذا كان قانون البيانات الشخصية الفيتنامي ينطبق على المعالجة التي نجريها، بما في ذلك قانون حماية البيانات الشخصية والقواعد المنفذة له، فهذا القسم موجّه إليك. وهو أيضًا سبب نشر هذه السياسة بالفيتنامية.</p>
+  <p>قد تكون الملفات التي تحتفظ بها في التطبيق بيانات شخصية حساسة، مثل بيانات مستندات الهوية والبيانات المالية. وتُعالج على جهازك لكي تتمكن من تنظيمها. ولا نجمع تلك الملفات، ولا ننقلها خارج فيتنام، ولا ننقلها إلى جهة إقراض. ولا يحدث نقل إلا إذا صدّرت الملف أو شاركته بنفسك.</p>
+  <p>قد تعالج Google بيانات الإعلانات الموصوفة في القسم 6 خارج فيتنام عندما تعرض النسخة المجانية إعلانًا. وتتبع تلك المعالجة اختيارك بشأن التتبع واختيارك بشأن الموافقة على الإعلانات. ويمكنك الرفض. ولا يطلب LoanSnug Pro إعلانات. ولا يذكر هذا القسم أن تقييمًا أو إجراءً لتسجيل النقل عبر الحدود قد استُكمل.</p>
+  <p>يجوز لك أن تطلب المعرفة، أو الموافقة أو سحب الموافقة، والوصول، والتصحيح، والحذف، والتقييد، والاعتراض، ويجوز لك تقديم شكوى إلى الجهة المسؤولة عن حماية البيانات الشخصية في فيتنام. تواصل معنا أولًا على <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. وسنرد خلال المدة التي يشترطها القانون الفيتنامي لطلب صحيح، بما في ذلك خلال 72 ساعة حيث تنطبق تلك المهلة.</p>
+
+  <h2 id="ar-indonesia">16. إندونيسيا</h2>
+  <p>إذا كان قانون البيانات الشخصية الإندونيسي ينطبق على المعالجة التي نجريها، بما في ذلك القانون رقم 27 لسنة 2022 بشأن حماية البيانات الشخصية والقواعد المنفذة له، فهذا القسم موجّه إليك. وهو أيضًا سبب نشر هذه السياسة بالإندونيسية. والنص الإندونيسي ترجمة لتسهيل القراءة. وإذا اختلف عن هذا النص الإنجليزي، فيسود هذا النص الإنجليزي، إلا حيث يشترط قانون إلزامي نتيجة مختلفة.</p>
+  <p>قد تكون الملفات التي تحتفظ بها في التطبيق بيانات شخصية محددة، مثل بيانات مستندات الهوية والبيانات المالية. وتُعالج على جهازك لكي تتمكن من تنظيمها. ولا نجمع تلك الملفات، ولا ننقلها خارج إندونيسيا، ولا ننقلها إلى جهة إقراض. ولا يحدث نقل لملف إلا إذا صدّرته أو شاركته بنفسك.</p>
+  <p>قد تعالج Google بيانات الإعلانات الموصوفة في القسم 6 خارج إندونيسيا عندما تطلب النسخة المجانية إعلانًا. وتتبع تلك المعالجة اختيارك بشأن التتبع واختيارك بشأن الموافقة على الإعلانات. ويمكنك الرفض. ولا يطلب LoanSnug Pro إعلانات. ولا يذكر هذا القسم أن تقييمًا أو إجراءً لتسجيل النقل عبر الحدود قد استُكمل.</p>
+  <p>يجوز لك أن تطلب إحاطتك علمًا، والوصول، والتصحيح، والحذف، وسحب الموافقة، والاعتراض، وتأجيل المعالجة أو تقييدها، والحصول على نسخة حيث يمنح القانون ذلك الحق. ويجوز لك أيضًا تقديم شكوى إلى الجهة المسؤولة عن حماية البيانات الشخصية في إندونيسيا والسعي إلى انتصاف يسمح به القانون. تواصل معنا أولًا على <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. ونرد خلال المدة التي يشترطها القانون الإندونيسي لطلب صحيح. ولا تذكر هذه الصفحة مسؤولًا عن حماية البيانات لإندونيسيا.</p>
+
+  <h2 id="ar-other">17. مناطق أخرى</h2>
+  <p>إذا كنت تقيم في كندا (بما في ذلك بموجب القانون الاتحادي أو قانون الخصوصية في كيبك) أو البرازيل أو المكسيك أو الأرجنتين أو تشيلي أو أستراليا أو نيوزيلندا أو اليابان أو كوريا الجنوبية أو سنغافورة أو تايلاند أو الهند أو الفلبين أو ماليزيا أو إسرائيل أو تركيا أو الإمارات العربية المتحدة أو المملكة العربية السعودية أو جنوب أفريقيا أو نيجيريا أو كينيا أو أي مكان آخر لديه قانون للخصوصية، فيجوز لك استخدام الخيارات الواردة في القسم 12. وإندونيسيا موصوفة في القسم 16. ويظل أي حق محلي أقوى أو مهلة أقصر أو سلطة محلية سارية. ومن صفحات السلطات المفيدة <a href="https://www.priv.gc.ca" rel="noopener noreferrer">Office of the Privacy Commissioner of Canada</a> و<a href="https://www.gov.br/anpd" rel="noopener noreferrer">ANPD</a> في البرازيل و<a href="https://www.oaic.gov.au" rel="noopener noreferrer">OAIC</a> في أستراليا.</p>
+  <p>في البر الرئيسي للصين، لا تزال المستندات تبقى على الجهاز ولا تُرفع إلينا. وإذا اشترط قانون صيني موافقة منفصلة أو خطوة محلية قبل معالجة بيانات الإعلانات خارج البر الرئيسي للصين، فسنتبع ذلك الاشتراط، وقد يعني ذلك أن التطبيق لا يطلب إعلانات. ويمكنك أيضًا رفض التتبع أو استخدام LoanSnug Pro.</p>
+  <p>لم نعيّن ممثلًا محليًا أو مسؤولًا عن حماية البيانات أو مسؤول معلومات، ولم نُدرج رقم تسجيل، ما لم يذكر القسم 1 خلاف ذلك. ولا تدّعي هذه السياسة أن إجراءً تشترطه دولة بعينها قد تم بالفعل. وإذا اشترط قانون تلك الخطوة قبل عرض التطبيق هناك، فسيستكملها البائع، أو يتوقف عن عرض التطبيق هناك، قبل الاعتماد على هذه السياسة في ذلك المكان.</p>
+
+  <h2 id="ar-children">18. الأطفال</h2>
+  <p>LoanSnug أداة لإعداد مستندات القروض. وهو مخصص للبالغين. وهو غير موجّه إلى الأطفال دون 13 عامًا، أو دون 16 عامًا حيث يكون ذلك هو العمر ذا الصلة، ولا نجمع عن علم معلومات شخصية منهم. وتُضبط أدوات الإعلانات على أساس أن المستخدم ليس طفلًا.</p>
+  <p>إذا كان عمرك أقل من 18 عامًا، أو أقل من سن الرشد في المكان الذي تقيم فيه، فلا تستخدم التطبيق. وإذا كنت تعتقد أن طفلًا أرسل إلينا معلومات شخصية، فراسل <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> وسنحذفها.</p>
+
+  <h2 id="ar-transfers">19. عمليات النقل الدولية</h2>
+  <p>لا نشغّل خوادم تتلقى مستنداتك، ولذلك لا ننقل تلك المستندات عبر الحدود.</p>
+  <p>قد تعالج Google وApple بيانات الإعلانات وبيانات الشراء والنسخ الاحتياطية للجهاز في الولايات المتحدة وبلدان أخرى. وقد تشمل ضماناتهما قرارات الكفاية والبنود التعاقدية القياسية وملحق نقل البيانات الدولي للمملكة المتحدة وأدوات مماثلة تقدمانها. وتصف سياسات الخصوصية الخاصة بهما، المرتبطة أعلاه وفي <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">سياسة خصوصية Apple</a>، عمليات النقل تلك. وتعالج Google، التي توفر صندوق البريد هذا، أي رسالة ترسل إلى <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>، وقد تُخزَّن خارج بلدك. ولا تذكر هذه السياسة أن تقييمًا أو إجراءً لتسجيل النقل قد استُكمل لكل بلد يمكن تثبيت التطبيق فيه. وحيث يشترط قانونك موافقة منفصلة قبل أن تغادر بيانات الإعلانات بلدك، فارفض التتبع والموافقة على الإعلانات. ولا يطلب LoanSnug Pro إعلانات، ولذلك لا يبدأ ذلك النقل.</p>
+
+  <h2 id="ar-page">20. صفحة الويب هذه</h2>
+  <p>لا تعرض هذه الصفحة إعلانات ولا تستخدم أداة تحليلات. ولا تضع ملف تعريف ارتباط للتتبع. وإذا بدّلت اللغة، فإن الصفحة تخزّن <code>en</code> أو <code>vi</code> أو <code>id</code> أو <code>th</code> أو <code>ar</code> أو <code>es</code> أو <code>pt</code> في التخزين المحلي على جهازك لكي تفتح بتلك اللغة في المرة القادمة. وتسجّل تلك القيمة اختيار اللغة فقط. وهي الشيء الوحيد الذي تخزّنه هذه الصفحة. ولا يؤدي حظر التخزين المحلي إلى حظر الصفحة؛ بل تتوفر كل لغة ببساطة دون اختيار محفوظ.</p>
+
+  <h2 id="ar-changes">21. التغييرات</h2>
+  <p>إذا غيّرنا هذه السياسة، فسنحدّث التاريخ في الأعلى وننشر النسخة الجديدة على هذا العنوان. ولأنه لا يوجد حساب، لا يمكننا مراسلة كل مستخدم بالبريد الإلكتروني. وتتضمن شاشة الخصوصية في التطبيق رابطًا إلى هذه الصفحة عندما يكون الرابط مهيأً. وحيث يتطلب استخدام جديد موافقة، فسنطلبها قبل ذلك الاستخدام. وحيث يشترط القانون إشعارًا قبل أن يسري تغيير، فإن التاريخ الجديد يوفر ذلك الإشعار.</p>
+
+  <h2 id="ar-contact">22. التواصل والشكاوى</h2>
+  <p>راسل <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. يُرجى وصف الحق الذي تريد ممارسته والبلد الذي تقيم فيه. ويمكن أيضًا استخدام عنوان بريدي، إذا كانت صفحة App Store تعرض عنوانًا لهذا البائع. ويجوز لك أيضًا تقديم شكوى إلى السلطة المذكورة لمنطقتك في هذه السياسة، ويجوز لك رفع دعوى حيث يسمح القانون، بما في ذلك أمام محاكم مكان إقامتك عندما يمنحك قانون حماية المستهلك هذا الحق.</p>
+  <p>توضح شروط الاستخدام الترخيص والمشتريات وحدود ما يمثله التطبيق. ولا تنتقص من الحقوق التي تمنحها لك هذه السياسة بموجب قانون خصوصية إلزامي.</p>
+</div>
+
+<div data-lang="es">
+  <p class="meta">En vigor desde el 15 de noviembre de 2026 · Última actualización: 15 de noviembre de 2026</p>
+  <h1>Política de privacidad</h1>
+  <div class="callout"><p><strong>Traducción.</strong> Esta versión en español se ofrece para que usted pueda leerla con mayor facilidad. Si su interpretación difiere de la del texto en inglés, prevalece el texto en inglés. Si una ley obligatoria del lugar donde usted vive exige un resultado distinto, esa ley se le sigue aplicando.</p></div>
+  <p>Esta política explica cómo la app LoanSnug para iPhone y iPad maneja la información. Está escrita para las personas de cualquier lugar donde se ofrezca la app. Si una ley del lugar donde usted vive le otorga una protección más fuerte, esa protección más fuerte se le aplica.</p>
+  <p>“LoanSnug”, “nosotros” y “nuestro” significan miao Yu, el desarrollador individual que ofrece LoanSnug. “Usted” significa la persona que usa la app. El texto en inglés es la versión que prevalece de esta política. Cualquier otro idioma es una traducción para que la política sea más fácil de leer. Si una traducción difiere del texto en inglés, prevalece el texto en inglés. Si una ley obligatoria del lugar donde usted vive exige un resultado distinto, esa ley se le sigue aplicando.</p>
+
+  <div class="summary">
+    <article><h3>Sus archivos permanecen en su dispositivo.</h3><p>LoanSnug no tiene cuentas de usuario ni servidores propios. No subimos sus documentos y no recibimos sus archivos ni lo que contienen.</p></article>
+    <article><h3>Las verificaciones se ejecutan en el dispositivo.</h3><p>El reconocimiento de texto, la lectura de fechas y las verificaciones de calidad de los archivos se ejecutan en su iPhone o iPad. El texto reconocido en sí no se guarda.</p></article>
+    <article><h3>Los anuncios están separados de sus documentos.</h3><p>La versión gratuita muestra anuncios de Google AdMob. No le damos a Google sus documentos ni los datos leídos de ellos. LoanSnug Pro elimina los anuncios.</p></article>
+    <article><h3>Usted puede eliminarlo.</h3><p>Elimine un documento, o todo, en Almacenamiento. Al eliminar la app se eliminan sus datos de ese dispositivo.</p></article>
+  </div>
+
+  <nav class="toc card" aria-label="Contenido">
+    <strong>Contenido</strong>
+    <ol>
+      <li><a href="#es-who">Quiénes somos</a></li>
+      <li><a href="#es-scope">Qué abarca esta política</a></li>
+      <li><a href="#es-app">Qué hace la app</a></li>
+      <li><a href="#es-ondevice">Información que permanece en su dispositivo</a></li>
+      <li><a href="#es-leaves">Cuándo la información puede salir de su dispositivo</a></li>
+      <li><a href="#es-ads">Publicidad, rastreo y consentimiento</a></li>
+      <li><a href="#es-permissions">Permisos del dispositivo</a></li>
+      <li><a href="#es-bases">Finalidades y bases legales</a></li>
+      <li><a href="#es-sensitive">Información sensible</a></li>
+      <li><a href="#es-retention">Cuánto tiempo se conserva y cómo eliminarla</a></li>
+      <li><a href="#es-security">Seguridad</a></li>
+      <li><a href="#es-rights">Sus opciones y derechos</a></li>
+      <li><a href="#es-us">Estados Unidos</a></li>
+      <li><a href="#es-eu">EEE, Reino Unido y Suiza</a></li>
+      <li><a href="#es-vn">Vietnam</a></li>
+      <li><a href="#es-indonesia">Indonesia</a></li>
+      <li><a href="#es-other">Otras regiones</a></li>
+      <li><a href="#es-children">Menores</a></li>
+      <li><a href="#es-transfers">Transferencias internacionales</a></li>
+      <li><a href="#es-page">Esta página web</a></li>
+      <li><a href="#es-changes">Cambios</a></li>
+      <li><a href="#es-contact">Contacto y quejas</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="es-who">1. Quiénes somos</h2>
+  <table>
+    <tr><th>Operador</th><td>miao Yu, desarrollador individual y vendedor de LoanSnug</td></tr>
+    <tr><th>App</th><td>LoanSnug para iPhone y iPad (ID de paquete de Apple <code>com.yumiao.LoanSnug</code>)</td></tr>
+    <tr><th>Correo electrónico</th><td><a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Esta dirección forma parte de esta política. El buzón lo proporciona Google.</td></tr>
+    <tr><th>Domicilio postal</th><td>El domicilio postal que aparece para este vendedor en la ficha de la App Store de Apple, si esa ficha muestra uno. Ese domicilio, cuando se muestra, forma parte de esta política. Esta página no indica un domicilio distinto.</td></tr>
+    <tr><th>Términos relacionados</th><td>Términos de uso. El mismo texto está en la app, en Ajustes → Privacidad y seguridad → Términos de uso.</td></tr>
+  </table>
+  <p>Para las personas en el EEE, el Reino Unido o Suiza, el operador es el responsable del tratamiento de los datos personales que efectivamente reciba, como un correo electrónico que usted nos envíe. Esta página no nombra a un representante en el EEE, el Reino Unido o Suiza, ni nombra a un delegado de protección de datos. Si la ley exige alguno de esos nombramientos antes de ofrecer la app a las personas de esos lugares, miao Yu hará el nombramiento o dejará de ofrecer la app allí. Mientras no se indique un nombramiento en la sección 1, escriba a <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Respecto de los datos de publicidad, Google es un responsable independiente. Respecto de los pagos y las copias de seguridad del dispositivo, Apple es un responsable independiente. Las personas que pueden recibir datos personales son: Google, que proporciona el buzón de soporte, si usted escribe a <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>; Apple, para una compra, el sistema operativo y una copia de seguridad del dispositivo que usted permita; y Google, para los anuncios de la versión gratuita. La persona con quien usted exporte o comparta un archivo lo recibe de usted. El contenido de los documentos que permanece en su dispositivo lo conserva usted. No podemos acceder a él. Cuando una ley todavía considere responsable de ese tratamiento al proveedor de una app que funciona en el dispositivo, la única finalidad es la función que usted eligió, el almacenamiento es el dispositivo, y usted usa las herramientas de eliminación, exportación y ajustes de la app para ejercer sus derechos.</p>
+
+  <h2 id="es-scope">2. Qué abarca esta política</h2>
+  <p>Abarca la app LoanSnug y esta página de política de privacidad. Se aplica dondequiera que la app esté disponible en la App Store, incluidos Estados Unidos, Vietnam, Indonesia, el EEE, el Reino Unido, Suiza y otras tiendas.</p>
+  <p>Las listas de documentos dentro de la app están preparadas actualmente para Estados Unidos, Vietnam e Indonesia. Usted puede instalar la app en otro país de todos modos. Las prácticas de privacidad de esta página son las que usamos en cada país donde se ofrece la app. Cuando su ley local sea más estricta, seguimos la regla más estricta para usted.</p>
+  <p>Los mismos límites se aplican en cada país y región donde se ofrece la app. No llevamos sus documentos a un servidor nuestro, no los vendemos, no los usamos para elegir anuncios y no tomamos decisiones de crédito. No tiene que darnos datos personales para usar las herramientas de documentos, porque esas herramientas se ejecutan en su dispositivo. Esta política no exime de un requisito local de representante, de un registro ante una autoridad o de un consentimiento por separado antes de que los datos de publicidad salgan de su país, y no afirma que alguno de esos pasos ya se haya cumplido, salvo que la sección 1 lo indique. Usted puede rechazar el rastreo y el consentimiento de anuncios. LoanSnug Pro no solicita anuncios.</p>
+
+  <h2 id="es-app">3. Qué hace la app</h2>
+  <p>LoanSnug le ayuda a organizar documentos que podría necesitar para una solicitud de préstamo: identidad, trabajo, ingresos, activos, documentos propios del préstamo e impuestos. Puede escanear o importar archivos, leer fechas y la calidad básica de los archivos en su dispositivo, señalar faltantes y armar un paquete de documentos que usted mismo exporta.</p>
+  <div class="callout"><p>LoanSnug no envía solicitudes, no se conecta con un prestamista, no obtiene un informe de crédito, no califica el crédito, no verifica identidad ni ingresos y no detecta documentos falsificados. Un resultado describe cómo están organizados sus archivos y lo que vieron las verificaciones en el dispositivo. No es una decisión de crédito.</p></div>
+
+  <h2 id="es-ondevice">4. Información que permanece en su dispositivo</h2>
+  <p>Lo siguiente se almacena en el almacenamiento privado de la app en su iPhone o iPad. No lo recibimos.</p>
+  <h3>Documentos que usted agrega</h3>
+  <p>Puede escanear con la cámara, elegir fotos o importar archivos. La app guarda una copia. Esos archivos pueden contener contenido muy sensible, porque usted los elige: un documento de identidad con fotografía, un estado de cuenta bancario, un documento de pago, un documento fiscal u otro papel similar. El archivo original permanece en el dispositivo hasta que usted lo elimine.</p>
+  <h3>Datos que usted escribe</h3>
+  <p>Una preparación puede incluir un nombre, país, tipo de préstamo, finalidad, una fecha planeada, categorías de fuentes de ingresos, frecuencia de pago, opciones de la lista de verificación, nombres de los elementos que usted agregue a la lista, un apodo de banco, un nombre de banco opcional y notas. La app pide un apodo, no un número de cuenta. Las notas son texto libre. No ponga números de identidad ni números de cuenta en las notas si no quiere que se almacenen, ni siquiera en el dispositivo.</p>
+  <h3>Qué guarda la verificación en el dispositivo</h3>
+  <p>La app puede guardar las fechas que leyó (incluida una fecha de vencimiento, un mes de estado de cuenta o un año fiscal), hallazgos sobre la calidad del archivo, el número de páginas, el tamaño del archivo, un hash del archivo, una huella unidireccional del texto reconocido y la longitud de ese texto. La huella ayuda a detectar archivos duplicados o ilegibles. El texto reconocido en sí no se guarda. La app también puede guardar, solo en el dispositivo, una descripción numérica de cómo se ve la primera página, para poder reconocer una página similar. Esa descripción no es una copia de la página y no se nos envía.</p>
+  <p>Si hay un código de barras de una licencia de conducir o una zona de lectura mecánica de un pasaporte, la app lo usa únicamente para leer una fecha de vencimiento. Los demás campos de ese código de barras o zona, incluido el número del documento, no se guardan. Una contraseña de PDF que usted ingrese se usa para crear una copia desbloqueada y no se conserva. Una contraseña que usted defina para una exportación se usa para esa exportación y no se guarda.</p>
+  <h3>Ajustes y un registro local de compras</h3>
+  <p>La app almacena preferencias en el dispositivo: apariencia, Bloqueo de la app, cuándo se requiere el bloqueo, si la app se cubre en el selector de apps, si los documentos se incluyen en las copias de seguridad del dispositivo, los interruptores de recordatorios, la hora de los recordatorios, cuántas veces se ha abierto la app y cuándo se consideró por última vez una solicitud de calificación. También almacena, solo en el dispositivo, si LoanSnug Pro está activo, qué preparaciones tienen desbloqueado un informe detallado, los créditos de exportación de paquetes sin usar y los identificadores de transacción de Apple necesarios para aplicar una compra una sola vez. No almacena su ID de Apple ni su número de tarjeta de pago.</p>
+
+  <h2 id="es-leaves">5. Cuándo la información puede salir de su dispositivo</h2>
+  <h3>Cuando usted exporta o comparte</h3>
+  <p>Los documentos salen de la app cuando usted los exporta, imprime o comparte, por ejemplo mediante AirDrop, Mail, Archivos u otra app que usted elija. No vemos esa transferencia y no elegimos al destinatario. Si usted protege una exportación con una contraseña, cada PDF se cifra con ella. Un ZIP de archivos separados no está cifrado en sí mismo; comparta usted mismo la contraseña con la otra persona.</p>
+  <h3>Copia de seguridad del dispositivo</h3>
+  <p>De forma predeterminada, los documentos se incluyen en una copia de seguridad del dispositivo. Si la copia de seguridad de iCloud o una copia de seguridad en computadora está activada, Apple o esa computadora pueden almacenar la copia. Esas copias las administran Apple o usted, no LoanSnug. Puede desactivar esto en Bloqueo de la app y seguridad. Cuando está desactivado, los documentos quedan fuera de las copias de seguridad del dispositivo y se pierden si el dispositivo se reemplaza sin otra copia.</p>
+  <h3>Publicidad</h3>
+  <p>En la versión gratuita, Google puede recibir los datos de publicidad descritos en la sección 6. Esos datos no incluyen sus documentos ni las fechas y hallazgos leídos de ellos.</p>
+  <h3>Compras</h3>
+  <p>Los pagos se cargan a su ID de Apple y los procesa Apple. Apple recibe los datos de pago. Nosotros recibimos, en el dispositivo, el resultado de la compra mediante StoreKit. No recibimos su número de tarjeta.</p>
+  <h3>Mensajes que usted nos envía</h3>
+  <p>Si usted escribe a <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>, recibimos todo lo que incluya en ese mensaje. No envíe documentos de identidad, números de cuenta ni otros archivos sensibles, salvo que se los hayamos pedido para resolver un problema específico y usted decida enviarlos. El buzón lo proporciona Google. Eliminamos el mensaje de ese buzón, o retiramos la información que lo identifica a usted, dentro de los 24 meses posteriores al cierre de la solicitud, salvo que se requiera un plazo mayor para cumplir una obligación legal o para atender una controversia. Una copia puede permanecer con Google conforme a las reglas propias de Google. Usted puede pedirnos que eliminemos antes un mensaje de soporte, y lo eliminaremos del buzón salvo que la ley nos obligue a conservarlo. Si una vulneración relacionada con un mensaje que usted nos envió puede causar un daño grave y la ley exige notificarla, se lo notificamos a usted y a la autoridad que esa ley indique.</p>
+
+  <h2 id="es-ads">6. Publicidad, rastreo y consentimiento</h2>
+  <p>La versión gratuita muestra anuncios de Google AdMob: banners, anuncios con la etiqueta “Anuncio” dentro de las páginas, anuncios de pantalla completa en las pausas del flujo, anuncios al abrir la app y videos con recompensa opcionales. Los videos con recompensa los inicia usted. Verlos puede desbloquear un informe detallado o una exportación de paquete en lugar de una compra. LoanSnug Pro elimina los anuncios. A los usuarios de Pro no se les muestra el aviso de rastreo ni el formulario de consentimiento de anuncios, porque la app no solicita anuncios para ellos.</p>
+  <p>Para entregar, proteger, medir y, cuando esté permitido, personalizar los anuncios, Google puede procesar:</p>
+  <ul>
+    <li>la dirección IP y una ubicación aproximada derivada de ella;</li>
+    <li>identificadores del dispositivo y de publicidad, incluido el Identificador para Anunciantes solo si usted permite el rastreo;</li>
+    <li>interacciones con los anuncios, diagnósticos y señales de prevención de fraude;</li>
+    <li>su elección de consentimiento de anuncios.</li>
+  </ul>
+  <p>La app solicita la Transparencia de seguimiento de apps antes del consentimiento de anuncios cuando Apple exige ese aviso. La frase del sistema dice que el identificador de publicidad se usa para mostrar anuncios más relevantes y medir su eficacia. Si usted permite el rastreo, Google puede usar ese identificador para esos fines. Si usted no permite el rastreo, la app no autoriza el uso del identificador de publicidad. Aun así pueden aparecer anuncios con métodos más limitados, incluidos los anuncios contextuales y SKAdNetwork de Apple, si la herramienta de consentimiento de Google indica que se pueden solicitar anuncios. Cuando se requiere un formulario de privacidad, la app solicita anuncios solo cuando la Plataforma de mensajes para usuarios (UMP) de Google lo permite.</p>
+  <p>Usted puede cambiar esto en cualquier momento:</p>
+  <ul>
+    <li>Ajustes de iOS → Privacidad y seguridad → Rastreo, para LoanSnug;</li>
+    <li>en la app, Ajustes → Opciones de privacidad de anuncios, cuando se muestre esa fila;</li>
+    <li><a href="https://myadcenter.google.com" rel="noopener noreferrer">Mi Centro de anuncios</a> de Google;</li>
+    <li>o comprando LoanSnug Pro, que elimina los anuncios.</li>
+  </ul>
+  <p>No vendemos sus documentos ni la información que contienen a cambio de dinero. No usamos el contenido de los documentos para elegir anuncios. Si usted permite anuncios personalizados, Google y sus socios publicitarios pueden usar identificadores del dispositivo e interacciones con los anuncios para mostrar anuncios en distintas apps y sitios. Algunas leyes estatales de Estados Unidos consideran eso como “compartir” para publicidad conductual entre contextos, o como una “venta”, aunque no se pague dinero por los datos. Rechazar el rastreo, usar las Opciones de privacidad de anuncios o comprar Pro es la forma de optar por no participar en ese uso publicitario. No ofrecemos un incentivo económico por permitir el rastreo. Rechazar el rastreo, rechazar el formulario de consentimiento de anuncios o comprar LoanSnug Pro equivale a optar por no participar en la venta y en el hecho de compartir para publicidad conductual entre contextos, en cada lugar que use esos conceptos. No necesita una cuenta para optar por no participar.</p>
+  <p>Las divulgaciones de Google están en la <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Política de privacidad de Google</a>, en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">Cómo usa Google la información de sitios o apps que usan sus servicios</a> y en <a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer">AdMob y la privacidad del usuario</a>.</p>
+
+  <h2 id="es-permissions">7. Permisos del dispositivo</h2>
+  <table>
+    <tr><th>Permiso</th><th>Cuándo se usa</th><th>Qué recibimos</th></tr>
+    <tr><td>Cámara</td><td>Solo cuando usted escanea un documento.</td><td>Nada fuera del dispositivo. El escaneo se guarda en la app.</td></tr>
+    <tr><td>Fotos</td><td>Usted elige fotos en el selector del sistema. La app no pide acceso a toda su fototeca.</td><td>Solo las fotos que usted seleccione, guardadas en la app.</td></tr>
+    <tr><td>Archivos</td><td>Usted importa un archivo que elige.</td><td>Ese archivo, guardado en la app.</td></tr>
+    <tr><td>Face ID, Touch ID o código</td><td>Solo si usted activa el Bloqueo de la app.</td><td>Éxito o fallo. Las imágenes y plantillas biométricas permanecen en el dispositivo. Nunca las recibimos.</td></tr>
+    <tr><td>Notificaciones</td><td>Si usted permite los recordatorios.</td><td>No se nos envía nada. Los recordatorios se programan en el dispositivo. Su texto no incluye su nombre, un número de cuenta ni un monto. Un recordatorio de vencimiento puede nombrar el tipo de documento.</td></tr>
+    <tr><td>Rastreo</td><td>Versión gratuita, para que los anuncios puedan medirse y hacerse más relevantes si usted lo permite.</td><td>No recibimos el identificador de publicidad en un servidor nuestro. Google puede recibirlo si usted permite el rastreo.</td></tr>
+    <tr><td>Red</td><td>Anuncios, la App Store y cualquier método para compartir que usted elija que necesite conexión.</td><td>Descrito en las secciones 5 y 6. Organizar documentos no requiere una cuenta.</td></tr>
+  </table>
+
+  <h2 id="es-bases">8. Finalidades y bases legales</h2>
+  <p>Cuando se aplique el RGPD, el RGPD del Reino Unido u otra ley similar, nos basamos en lo siguiente respecto de los datos personales que efectivamente tratamos. Los documentos en el dispositivo que nunca recibimos se describen arriba para que usted entienda la app; están bajo su control en su dispositivo.</p>
+  <table>
+    <tr><th>Finalidad</th><th>Base</th></tr>
+    <tr><td>Mostrar la app, guardar su trabajo en el dispositivo y prestar una función que usted solicita</td><td>Contrato, para el servicio que usted solicita. El tratamiento en el dispositivo permanece en el dispositivo.</td></tr>
+    <tr><td>Anuncios personalizados y uso del identificador de publicidad</td><td>Consentimiento. Usted puede rechazarlo o retirarlo.</td></tr>
+    <tr><td>Entrega limitada de anuncios, seguridad y prevención de fraude cuando no se requiere consentimiento</td><td>Intereses legítimos en operar de forma segura una versión gratuita financiada con anuncios. Usted puede oponerse cuando la ley lo permita.</td></tr>
+    <tr><td>Recordatorios opcionales, inclusión opcional en una copia de seguridad del dispositivo, Bloqueo de la app</td><td>Consentimiento o acciones que usted realiza en el dispositivo. Usted puede desactivar cada uno.</td></tr>
+    <tr><td>Leer y responder un correo electrónico que usted nos envía, y conservarlo cuando la ley lo exija</td><td>Contrato, intereses legítimos u obligación legal, según el mensaje.</td></tr>
+    <tr><td>Compras</td><td>Contrato, ejecutado por Apple conforme a los términos de Apple.</td></tr>
+  </table>
+  <p>No tomamos decisiones que produzcan un efecto jurídico o un efecto significativo similar sobre un préstamo por medios automatizados. La app no decide si usted califica para un crédito.</p>
+
+  <h2 id="es-sensitive">9. Información sensible</h2>
+  <p>Un archivo que usted importe puede contener información que las leyes de privacidad consideran sensible: un identificador gubernamental, un número de cuenta completo, datos financieros, datos fiscales o la fotografía de un rostro en un documento de identidad. Ese contenido está en el archivo en su dispositivo. No le pedimos que escriba un número de Seguro Social ni otro número de identidad nacional, un número de cuenta bancaria, un monto de ingresos, una calificación crediticia ni una tasa de interés.</p>
+  <p>No usamos esos archivos para elaborar un perfil y no entrenamos ningún modelo con ellos. Face ID, cuando usted activa el Bloqueo de la app, lo maneja el sistema operativo.</p>
+  <p>El identificador de publicidad y los identificadores precisos usados para publicidad entre contextos pueden ser información personal “sensible” conforme a algunas leyes estatales de Estados Unidos. No usamos ese identificador salvo que usted permita el rastreo. Usted puede rechazarlo.</p>
+
+  <h2 id="es-retention">10. Cuánto tiempo se conserva y cómo eliminarla</h2>
+  <ul>
+    <li>Los documentos, las preparaciones, las notas, los hallazgos en el dispositivo y los ajustes permanecen en el dispositivo hasta que usted los elimine, o hasta que elimine la app.</li>
+    <li>En la app, Almacenamiento puede eliminar documentos. Eliminar una preparación elimina esa preparación. Eliminar la app elimina los datos de la app de ese dispositivo.</li>
+    <li>Puede permanecer una copia en una copia de seguridad de iCloud o de una computadora hecha mientras “Incluir documentos en las copias de seguridad del dispositivo” estaba activado. Elimine esa copia de seguridad a través de Apple o de su computadora si desea que desaparezca. No podemos eliminarla, porque no la tenemos.</li>
+    <li>LoanSnug Pro puede restaurarse desde su ID de Apple con Restaurar compras. El desbloqueo pagado de un informe detallado y un crédito pagado de exportación de paquete se almacenan para ese dispositivo. Apple no los restaura después de que usted elimine la app, salvo que una copia de seguridad del dispositivo restaure los datos de la app. Los desbloqueos obtenidos al ver anuncios se almacenan solo en el dispositivo y no son compras.</li>
+    <li>Google conserva los datos de publicidad conforme a las reglas de conservación de Google. Apple conserva los registros de compra conforme a las reglas de Apple. No podemos eliminar esas copias por ellos. Use los enlaces de Google y Apple de esta política para hacerles una solicitud.</li>
+    <li>Los correos de soporte se conservan solo durante el tiempo descrito en la sección 5.</li>
+  </ul>
+  <p>No hay una cuenta de LoanSnug que eliminar. Las reglas de eliminación de cuentas que se aplican a las apps con cuentas no crean aquí una cuenta.</p>
+
+  <h2 id="es-security">11. Seguridad</h2>
+  <p>Los archivos de documentos se almacenan con protección completa de archivos, por lo que iOS los mantiene cifrados y no disponibles mientras el dispositivo está bloqueado. El Bloqueo de la app es opcional y usa Face ID, Touch ID o el código del dispositivo. Ocultar el contenido de la app en el selector de apps está activado salvo que usted lo desactive. Las contraseñas que usted escribe para un PDF no se guardan.</p>
+  <p>Ningún método es perfecto. Usted es responsable del código de su dispositivo, de quién puede desbloquearlo y de las personas con quienes comparte un archivo. No podemos restablecer un código de dispositivo olvidado, y no podemos recuperar un archivo después de eliminado, porque no conservamos una copia.</p>
+
+  <h2 id="es-rights">12. Sus opciones y derechos</h2>
+  <p>Según el lugar donde usted viva, puede tener derecho a saber, acceder, rectificar, eliminar, recibir una copia, restringir u oponerse al tratamiento, retirar el consentimiento, optar por no participar en la venta o el hecho de compartir para publicidad dirigida, optar por no participar en ciertas elaboraciones de perfiles y apelar una negativa. No se le discriminará por ejercer un derecho de privacidad. Estos derechos no son absolutos. Una ley puede limitarlos.</p>
+  <p>Como no recibimos sus documentos, las herramientas directas están en el dispositivo:</p>
+  <ul>
+    <li>acceder y obtener una copia abriendo o exportando el archivo;</li>
+    <li>corregir una fecha, un nombre o las notas en la app;</li>
+    <li>eliminar un documento, una preparación o la app;</li>
+    <li>retirar el consentimiento para el rastreo, los anuncios, las notificaciones, la inclusión en copias de seguridad o el Bloqueo de la app en los ajustes descritos arriba.</li>
+  </ul>
+  <p>Respecto de los datos personales que usted nos haya enviado, escriba a <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Podemos necesitar suficiente información para encontrar el mensaje, y podemos rechazar una solicitud que la ley no nos obligue a cumplir. Acusamos recibo de una solicitud que podamos identificar sin demora indebida. Cuando su ley fije un plazo, incluido un plazo de 72 horas para una solicitud válida conforme a las normas vietnamitas, seguimos ese plazo. Cuando su ley no fije un plazo más corto, procuramos completar la solicitud dentro de 30 días. Ampliamos ese plazo solo cuando la ley lo permita, y se lo informamos si lo hacemos.</p>
+  <p>Usted puede usar un representante autorizado cuando su ley lo permita. Podemos pedirle al representante una prueba, y podemos confirmar la solicitud con usted.</p>
+
+  <h2 id="es-us">13. Estados Unidos</h2>
+  <p>Esta sección es un aviso para los residentes de estados con leyes de privacidad del consumidor, incluidos California, Colorado, Connecticut, Virginia, Utah, Texas, Oregón, Montana y otros estados que adopten reglas similares. Complementa el resto de esta política.</p>
+  <table>
+    <tr><th>Categoría</th><th>Qué ocurre</th><th>¿Vendido o compartido por nosotros?</th></tr>
+    <tr><td>Identificadores, como una dirección IP o un identificador de publicidad</td><td>Los procesa Google cuando la versión gratuita solicita un anuncio. El identificador de publicidad se usa solo si usted permite el rastreo. Un código local de preparación permanece en el dispositivo.</td><td>No lo vendemos a cambio de dinero. La publicidad personalizada de Google puede ser un acto de “compartir” o una “venta” conforme a la ley estatal si usted la permite. Opte por no participar como se describe en la sección 6.</td></tr>
+    <tr><td>Información comercial</td><td>Apple procesa el pago. La app almacena el desbloqueo en el dispositivo.</td><td>No.</td></tr>
+    <tr><td>Actividad en internet o en la red</td><td>Google puede procesar las interacciones con los anuncios y los diagnósticos.</td><td>Misma opción de no participar que para los identificadores.</td></tr>
+    <tr><td>Geolocalización aproximada</td><td>Google puede derivar una ubicación aproximada a partir de una dirección IP para entregar y medir anuncios. La app no usa GPS para esto.</td><td>Misma opción de no participar que para los identificadores.</td></tr>
+    <tr><td>Contenido del cliente que usted importa, incluidos documentos financieros, de identidad y de empleo; información de audio, visual o similar en un escaneo; información profesional en una carta que usted importe</td><td>Se almacena en el dispositivo. No se nos transmite.</td><td>No.</td></tr>
+    <tr><td>Información personal sensible en esos archivos, y el identificador de publicidad si un estado lo considera sensible</td><td>El contenido de los archivos permanece en el dispositivo. El identificador de publicidad se usa solo con permiso de rastreo.</td><td>No vendemos el contenido de los archivos. Opte por no participar en el uso del identificador de publicidad rechazando el rastreo.</td></tr>
+    <tr><td>Inferencias</td><td>No creamos perfiles sobre su crédito, su salud o sus preferencias a partir de sus documentos.</td><td>No.</td></tr>
+  </table>
+  <p>No usamos ni divulgamos información personal sensible para fines que den a los residentes de California un derecho aparte de “limitar el uso de la información personal sensible” más allá de la opción de no participar en la publicidad descrita arriba. No compartimos información personal con terceros para su propia mercadotecnia directa de una manera que active la divulgación “Shine the Light” de California. No vendemos ni compartimos a sabiendas información personal de ninguna persona menor de 16 años.</p>
+  <p>Los residentes de California pueden solicitar el acceso a la información personal que hayamos recopilado, o su eliminación, y pueden rectificar la información personal inexacta. Como no recopilamos el contenido de los documentos, esas solicitudes se atienden como se describe en la sección 12. Esta política es nuestro aviso en el momento de la recopilación.</p>
+
+  <h2 id="es-eu">14. EEE, Reino Unido y Suiza</h2>
+  <p>Usted puede pedirnos que cumplamos los derechos de la sección 12, incluido el derecho a presentar una queja ante una autoridad de control. El <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" rel="noopener noreferrer">Comité Europeo de Protección de Datos</a> publica una lista de las autoridades del EEE. En el Reino Unido, la autoridad es la <a href="https://ico.org.uk" rel="noopener noreferrer">Information Commissioner’s Office</a>. En Suiza, es el Comisionado Federal de Protección de Datos e Información.</p>
+  <p>Usted puede retirar el consentimiento en cualquier momento. El retiro no afecta el tratamiento que fue lícito antes del retiro. Usted puede oponerse al tratamiento basado en intereses legítimos. Cuando nos basamos en el consentimiento para los anuncios personalizados, rechazar el consentimiento no le impide usar las herramientas de documentos. Puede cambiar si se muestran anuncios personalizados, o cualquier anuncio.</p>
+  <p>Si más adelante nombramos a un representante en la UE o el Reino Unido, indicaremos su nombre y sus datos de contacto en la sección 1.</p>
+
+  <h2 id="es-vn">15. Vietnam</h2>
+  <p>Si la ley vietnamita de datos personales se aplica al tratamiento que realizamos, incluida la Ley de Protección de Datos Personales y las normas que la desarrollan, esta sección es para usted. También es la razón por la que esta política se publica en vietnamita.</p>
+  <p>Los archivos que usted conserva en la app pueden ser datos personales sensibles, como datos de documentos de identidad y datos financieros. Se procesan en su dispositivo para que usted pueda organizarlos. No recopilamos esos archivos, no los transferimos fuera de Vietnam y no los transferimos a un prestamista. Una transferencia ocurre solo si usted mismo exporta o comparte el archivo.</p>
+  <p>Los datos de publicidad descritos en la sección 6 pueden ser procesados por Google fuera de Vietnam cuando la versión gratuita muestra un anuncio. Ese tratamiento sigue su elección sobre el rastreo y su elección sobre el consentimiento de anuncios. Usted puede rechazar. LoanSnug Pro no solicita anuncios. Esta sección no afirma que se haya completado una evaluación o un trámite de transferencia transfronteriza.</p>
+  <p>Usted puede pedir saber, consentir o retirar el consentimiento, acceder, rectificar, eliminar, restringir y oponerse, y puede presentar una queja ante la autoridad responsable de la protección de datos personales en Vietnam. Comuníquese primero con nosotros en <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Responderemos dentro del plazo que la ley vietnamita exija para una solicitud válida, incluso dentro de 72 horas cuando ese plazo se aplique.</p>
+
+  <h2 id="es-indonesia">16. Indonesia</h2>
+  <p>Si la ley indonesia de datos personales se aplica al tratamiento que realizamos, incluida la Ley n.º 27 de 2022 sobre Protección de Datos Personales y las normas que la desarrollan, esta sección es para usted. También es la razón por la que esta política se publica en indonesio. El texto en indonesio es una traducción para facilitar la lectura. Si difiere de este texto en inglés, prevalece este texto en inglés, salvo que una ley obligatoria exija un resultado distinto.</p>
+  <p>Los archivos que usted conserva en la app pueden ser datos personales específicos, como datos de documentos de identidad y datos financieros. Se procesan en su dispositivo para que usted pueda organizarlos. No recopilamos esos archivos, no los transferimos fuera de Indonesia y no los transferimos a un prestamista. La transferencia de un archivo ocurre solo si usted mismo lo exporta o comparte.</p>
+  <p>Los datos de publicidad descritos en la sección 6 pueden ser procesados por Google fuera de Indonesia cuando la versión gratuita solicita un anuncio. Ese tratamiento sigue su elección sobre el rastreo y su elección sobre el consentimiento de anuncios. Usted puede rechazar. LoanSnug Pro no solicita anuncios. Esta sección no afirma que se haya completado una evaluación o un trámite de transferencia transfronteriza.</p>
+  <p>Usted puede pedir que se le informe, acceder, rectificar, eliminar, retirar el consentimiento, oponerse, retrasar o limitar el tratamiento, y obtener una copia cuando la ley otorgue ese derecho. También puede presentar una queja ante la autoridad responsable de la protección de datos personales en Indonesia y buscar un recurso que la ley permita. Comuníquese primero con nosotros en <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Respondemos dentro del plazo que la ley indonesia exija para una solicitud válida. Esta página no nombra a un delegado de protección de datos para Indonesia.</p>
+
+  <h2 id="es-other">17. Otras regiones</h2>
+  <p>Si usted vive en Canadá (incluso conforme a la ley federal o a la ley de privacidad de Quebec), Brasil, México, Argentina, Chile, Australia, Nueva Zelanda, Japón, Corea del Sur, Singapur, Tailandia, India, Filipinas, Malasia, Israel, Turquía, los Emiratos Árabes Unidos, Arabia Saudita, Sudáfrica, Nigeria, Kenia o cualquier otro lugar con una ley de privacidad, puede usar las opciones de la sección 12. Indonesia se describe en la sección 16. Cualquier derecho local más fuerte, plazo más corto o autoridad local se sigue aplicando. Entre las páginas útiles de autoridades están la <a href="https://www.priv.gc.ca" rel="noopener noreferrer">Oficina del Comisionado de Privacidad de Canadá</a>, la <a href="https://www.gov.br/anpd" rel="noopener noreferrer">ANPD</a> de Brasil y la <a href="https://www.oaic.gov.au" rel="noopener noreferrer">OAIC</a> de Australia.</p>
+  <p>En China continental, los documentos siguen permaneciendo en el dispositivo y no se nos suben. Si una ley china exige un consentimiento por separado o un trámite local antes de que los datos de publicidad se procesen fuera de China continental, cumpliremos ese requisito, lo que puede significar que la app no solicite anuncios. Usted también puede rechazar el rastreo o usar LoanSnug Pro.</p>
+  <p>No hemos nombrado a un representante local, delegado de protección de datos ni oficial de información, y no hemos indicado un número de registro, salvo que la sección 1 diga lo contrario. Esta política no afirma que ya se haya realizado un trámite que un país en particular exija. Si una ley exige ese paso antes de ofrecer la app allí, el vendedor lo completará, o dejará de ofrecer la app allí, antes de basarse en esta política en ese lugar.</p>
+
+  <h2 id="es-children">18. Menores</h2>
+  <p>LoanSnug es una herramienta para preparar documentos de préstamo. Está destinada a personas adultas. No está dirigida a menores de 13 años, o de 16 cuando esa sea la edad pertinente, y no recopilamos a sabiendas información personal de ellos. Las herramientas de publicidad se configuran partiendo de que el usuario no es un menor.</p>
+  <p>Si usted es menor de 18 años, o menor de la mayoría de edad en el lugar donde vive, no use la app. Si usted cree que un menor nos ha enviado información personal, escriba a <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> y la eliminaremos.</p>
+
+  <h2 id="es-transfers">19. Transferencias internacionales</h2>
+  <p>No operamos servidores que reciban sus documentos, por lo que no transferimos esos documentos a través de fronteras.</p>
+  <p>Google y Apple pueden procesar datos de publicidad, datos de compras y copias de seguridad del dispositivo en Estados Unidos y en otros países. Sus salvaguardas pueden incluir decisiones de adecuación, cláusulas contractuales tipo, el Anexo del Reino Unido sobre transferencia internacional de datos y herramientas similares que ofrecen. Sus políticas de privacidad, enlazadas arriba y en la <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Política de privacidad de Apple</a>, describen esas transferencias. Un mensaje enviado a <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> lo maneja Google, que proporciona ese buzón, y puede almacenarse fuera de su país. Esta política no afirma que se haya completado una evaluación o un trámite de transferencia para cada país donde se puede instalar la app. Cuando su ley exija un consentimiento por separado antes de que los datos de publicidad salgan de su país, rechace el rastreo y el consentimiento de anuncios. LoanSnug Pro no solicita anuncios, por lo que no inicia esa transferencia.</p>
+
+  <h2 id="es-page">20. Esta página web</h2>
+  <p>Esta página no muestra anuncios y no usa una herramienta de analítica. No establece una cookie de rastreo. Si usted cambia de idioma, la página almacena <code>en</code>, <code>vi</code>, <code>id</code>, <code>th</code>, <code>ar</code>, <code>es</code> o <code>pt</code> en el almacenamiento local de su dispositivo para poder abrirse en ese idioma la próxima vez. Ese valor registra únicamente la elección de idioma. Es lo único que esta página almacena. Bloquear el almacenamiento local no bloquea la página; cada idioma simplemente estará disponible sin una elección guardada.</p>
+
+  <h2 id="es-changes">21. Cambios</h2>
+  <p>Si cambiamos esta política, actualizaremos la fecha en la parte superior y publicaremos la nueva versión en esta dirección. Como no hay cuenta, no podemos enviar un correo a cada usuario. La pantalla de Privacidad de la app enlaza a esta página cuando hay un enlace configurado. Cuando un nuevo uso requiera consentimiento, lo pediremos antes de ese uso. Cuando una ley exija un aviso antes de que un cambio entre en vigor, la nueva fecha dará ese aviso.</p>
+
+  <h2 id="es-contact">22. Contacto y quejas</h2>
+  <p>Escriba a <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Describa el derecho que desea ejercer y el país donde vive. También puede usarse un domicilio postal, si la ficha de la App Store muestra uno para este vendedor. Usted también puede presentar una queja ante la autoridad indicada para su región en esta política, y puede presentar una reclamación cuando la ley lo permita, incluso ante los tribunales de su lugar de residencia cuando una ley de protección al consumidor le otorgue ese derecho.</p>
+  <p>Los Términos de uso explican la licencia, las compras y los límites de lo que es la app. No reducen los derechos que esta política le otorga conforme a una ley de privacidad obligatoria.</p>
+</div>
+
+<div data-lang="pt">
+  <p class="meta">Em vigor desde 15 de novembro de 2026 · Última atualização em 15 de novembro de 2026</p>
+  <h1>Política de Privacidade</h1>
+  <div class="callout"><p><strong>Tradução.</strong> Esta versão em português é fornecida para facilitar a leitura. Se o sentido for diferente do texto em inglês, o texto em inglês prevalece. Se uma lei obrigatória do local onde você mora exigir um resultado diferente, essa lei continua se aplicando a você.</p></div>
+  <p>Esta política explica como o app LoanSnug para iPhone e iPad trata as informações. Ela foi escrita para pessoas em qualquer lugar onde o app é oferecido. Se uma lei do local onde você mora lhe der uma proteção mais forte, essa proteção mais forte se aplica a você.</p>
+  <p>“LoanSnug”, “nós” e “nosso” significam miao Yu, o desenvolvedor individual que oferece o LoanSnug. “Você” significa a pessoa que usa o app. O texto em inglês é a versão que prevalece desta política. Qualquer outro idioma é uma tradução para que a política seja mais fácil de ler. Se uma tradução for diferente do texto em inglês, o texto em inglês prevalece. Se uma lei obrigatória do local onde você mora exigir um resultado diferente, essa lei continua se aplicando a você.</p>
+
+  <div class="summary">
+    <article><h3>Seus arquivos ficam no seu dispositivo.</h3><p>O LoanSnug não tem contas de usuário nem servidores próprios. Nós não enviamos seus documentos e não recebemos seus arquivos nem o que está neles.</p></article>
+    <article><h3>As verificações são feitas no dispositivo.</h3><p>O reconhecimento de texto, a leitura de datas e as verificações de qualidade do arquivo são executados no seu iPhone ou iPad. O texto reconhecido em si não é salvo.</p></article>
+    <article><h3>Os anúncios são separados dos seus documentos.</h3><p>A versão gratuita exibe anúncios do Google AdMob. Nós não fornecemos ao Google seus documentos nem os detalhes lidos deles. O LoanSnug Pro remove os anúncios.</p></article>
+    <article><h3>Você pode excluir.</h3><p>Exclua um documento, ou tudo, em Armazenamento. Excluir o app remove os dados dele desse dispositivo.</p></article>
+  </div>
+
+  <nav class="toc card" aria-label="Índice">
+    <strong>Índice</strong>
+    <ol>
+      <li><a href="#pt-who">Quem somos</a></li>
+      <li><a href="#pt-scope">O que esta política abrange</a></li>
+      <li><a href="#pt-app">O que o app faz</a></li>
+      <li><a href="#pt-ondevice">Informações que ficam no seu dispositivo</a></li>
+      <li><a href="#pt-leaves">Quando as informações podem sair do seu dispositivo</a></li>
+      <li><a href="#pt-ads">Publicidade, rastreamento e consentimento</a></li>
+      <li><a href="#pt-permissions">Permissões do dispositivo</a></li>
+      <li><a href="#pt-bases">Finalidades e bases legais</a></li>
+      <li><a href="#pt-sensitive">Informações sensíveis</a></li>
+      <li><a href="#pt-retention">Por quanto tempo ficam e como excluir</a></li>
+      <li><a href="#pt-security">Segurança</a></li>
+      <li><a href="#pt-rights">Suas escolhas e direitos</a></li>
+      <li><a href="#pt-us">Estados Unidos</a></li>
+      <li><a href="#pt-eu">EEE, Reino Unido e Suíça</a></li>
+      <li><a href="#pt-vn">Vietnã</a></li>
+      <li><a href="#pt-indonesia">Indonésia</a></li>
+      <li><a href="#pt-other">Outras regiões</a></li>
+      <li><a href="#pt-children">Crianças</a></li>
+      <li><a href="#pt-transfers">Transferências internacionais</a></li>
+      <li><a href="#pt-page">Esta página da web</a></li>
+      <li><a href="#pt-changes">Alterações</a></li>
+      <li><a href="#pt-contact">Contato e reclamações</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="pt-who">1. Quem somos</h2>
+  <table>
+    <tr><th>Operador</th><td>miao Yu, desenvolvedor individual e vendedor do LoanSnug</td></tr>
+    <tr><th>App</th><td>LoanSnug para iPhone e iPad (ID de pacote da Apple <code>com.yumiao.LoanSnug</code>)</td></tr>
+    <tr><th>E-mail</th><td><a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Este endereço faz parte desta política. A caixa de entrada é fornecida pelo Google.</td></tr>
+    <tr><th>Endereço postal</th><td>O endereço postal exibido para este vendedor na página do app na App Store da Apple, se essa página exibir um. Esse endereço, quando exibido, faz parte desta política. Esta página não indica um endereço diferente.</td></tr>
+    <tr><th>Termos relacionados</th><td>Termos de Uso. O mesmo texto está no app em Ajustes → Privacidade e Segurança → Termos de Uso.</td></tr>
+  </table>
+  <p>Para pessoas no EEE, no Reino Unido ou na Suíça, o operador é o controlador de quaisquer dados pessoais que efetivamente receba, como um e-mail que você nos envia. Esta página não indica um representante no EEE, no Reino Unido ou na Suíça, nem indica um encarregado de proteção de dados. Se a lei exigir uma dessas nomeações antes de o app ser oferecido a pessoas nesses locais, miao Yu fará a nomeação ou deixará de oferecer o app nesses locais. Enquanto nenhuma nomeação estiver indicada na seção 1, envie um e-mail para <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Para dados de publicidade, o Google é um controlador independente. Para pagamentos e backups do dispositivo, a Apple é uma controladora independente. As pessoas que podem receber dados pessoais são: o Google, que fornece a caixa de entrada de suporte, se você escrever para <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>; a Apple, para uma compra, o sistema operacional e um backup do dispositivo que você permitir; e o Google, para os anúncios da versão gratuita. Uma pessoa com quem você exporta ou compartilha um arquivo o recebe de você. O conteúdo dos documentos que ficam no seu dispositivo é mantido por você. Nós não conseguimos acessá-lo. Quando uma lei ainda considerar o provedor de um app que funciona no dispositivo responsável por esse tratamento, a única finalidade é o recurso que você escolheu, o armazenamento é o dispositivo, e você usa as ferramentas de exclusão, exportação e ajustes do app para exercer seus direitos.</p>
+
+  <h2 id="pt-scope">2. O que esta política abrange</h2>
+  <p>Ela abrange o app LoanSnug e esta página de política de privacidade. Aplica-se onde quer que o app esteja disponível na App Store, incluindo os Estados Unidos, o Vietnã, a Indonésia, o EEE, o Reino Unido, a Suíça e outras lojas regionais.</p>
+  <p>As listas de verificação de documentos dentro do app atualmente são preparadas para os Estados Unidos, o Vietnã e a Indonésia. Você ainda pode instalar o app em outro país. As práticas de privacidade desta página são as práticas que usamos em todos os países onde o app é oferecido. Quando a lei local for mais rigorosa, seguimos a regra mais rigorosa para você.</p>
+  <p>Os mesmos limites se aplicam em todos os países e regiões onde o app é oferecido. Nós não levamos seus documentos para um servidor nosso, não os vendemos, não os usamos para escolher anúncios e não tomamos decisão de crédito. Você não precisa nos fornecer dados pessoais para usar as ferramentas de documentos, porque essas ferramentas funcionam no seu dispositivo. Esta política não dispensa uma exigência local de representante, de registro em cadastro ou de consentimento separado antes de dados de publicidade saírem do seu país, e não declara que qualquer uma dessas etapas já foi concluída, a menos que a seção 1 a indique. Você pode recusar o rastreamento e o consentimento para anúncios. O LoanSnug Pro não solicita anúncios.</p>
+
+  <h2 id="pt-app">3. O que o app faz</h2>
+  <p>O LoanSnug ajuda você a organizar documentos que você pode querer para um pedido de empréstimo: identidade, trabalho, renda, patrimônio, documentos específicos do empréstimo e impostos. Ele pode escanear ou importar arquivos, ler datas e a qualidade básica do arquivo no seu dispositivo, apontar o que falta e montar um pacote de documentos para você exportar por conta própria.</p>
+  <div class="callout"><p>O LoanSnug não envia pedidos, não se conecta a um credor, não consulta relatório de crédito, não calcula pontuação de crédito, não verifica identidade nem renda e não detecta documentos falsificados. Um resultado descreve como seus arquivos estão organizados e o que as verificações no dispositivo observaram. Ele não é uma decisão de crédito.</p></div>
+
+  <h2 id="pt-ondevice">4. Informações que ficam no seu dispositivo</h2>
+  <p>O seguinte é armazenado no armazenamento privado do app no seu iPhone ou iPad. Nós não o recebemos.</p>
+  <h3>Documentos que você adiciona</h3>
+  <p>Você pode escanear com a câmera, escolher fotos ou importar arquivos. O app salva uma cópia. Esses arquivos podem ter conteúdo muito sensível, porque você os escolhe: um documento de identidade com foto, um extrato bancário, um documento de pagamento, um documento fiscal ou um papel semelhante. O arquivo original permanece no dispositivo até você excluí-lo.</p>
+  <h3>Detalhes que você digita</h3>
+  <p>Uma preparação pode incluir um nome, país, tipo de empréstimo, finalidade, uma data planejada, categorias de fonte de renda, frequência de pagamento, escolhas da lista de verificação, nomes de itens da lista de verificação que você adiciona, um apelido de banco, um nome de banco opcional e anotações. O app pede um apelido, não um número de conta. As anotações são texto livre. Não coloque números de identidade ou números de conta nas anotações se você não quiser que eles sejam armazenados, mesmo que apenas no dispositivo.</p>
+  <h3>O que a verificação no dispositivo salva</h3>
+  <p>O app pode salvar datas que leu (incluindo uma data de validade, um mês de extrato ou um ano fiscal), resultados da qualidade do arquivo, número de páginas, tamanho do arquivo, um hash do arquivo, uma impressão digital unidirecional do texto reconhecido e o comprimento desse texto. A impressão digital ajuda a identificar arquivos duplicados ou ilegíveis. O texto reconhecido em si não é salvo. O app também pode salvar, apenas no dispositivo, uma descrição numérica da aparência da primeira página, para poder perceber uma página semelhante. Essa descrição não é uma cópia da página e não é enviada para nós.</p>
+  <p>Se houver um código de barras de carteira de motorista ou uma zona de leitura óptica de passaporte, o app o usa apenas para ler uma data de validade. Os demais campos desse código de barras ou zona, incluindo o número do documento, não são salvos. Uma senha de PDF que você digita é usada para criar uma cópia desbloqueada e não é mantida. Uma senha que você define para uma exportação é usada para essa exportação e não é salva.</p>
+  <h3>Ajustes e um registro local de compra</h3>
+  <p>O app armazena preferências no dispositivo: aparência, Bloqueio do App, quando o bloqueio é exigido, se o app fica coberto no seletor de apps, se os documentos são incluídos nos backups do dispositivo, chaves de lembretes, horário dos lembretes, quantas vezes o app foi aberto e quando um pedido de avaliação foi considerado pela última vez. Ele também armazena, apenas no dispositivo, se o LoanSnug Pro está ativo, quais preparações têm um relatório detalhado desbloqueado, créditos de exportação de pacote não utilizados e identificadores de transação da Apple necessários para aplicar uma compra uma única vez. Ele não armazena seu ID Apple nem o número do seu cartão de pagamento.</p>
+
+  <h2 id="pt-leaves">5. Quando as informações podem sair do seu dispositivo</h2>
+  <h3>Quando você exporta ou compartilha</h3>
+  <p>Os documentos saem do app quando você os exporta, imprime ou compartilha, por exemplo por AirDrop, Mail, Arquivos ou outro app que você escolher. Nós não vemos essa transferência e não escolhemos o destinatário. Se você proteger uma exportação com senha, cada PDF é criptografado com ela. Um ZIP de arquivos separados não é criptografado em si; compartilhe a senha com a outra pessoa por conta própria.</p>
+  <h3>Backup do dispositivo</h3>
+  <p>Por padrão, os documentos são incluídos em um backup do dispositivo. Se o Backup do iCloud ou um backup em computador estiver ativado, a Apple ou esse computador pode armazenar o backup. Esses backups são gerenciados pela Apple ou por você, não pelo LoanSnug. Você pode desativar isso em Bloqueio do App e Segurança. Quando está desativado, os documentos ficam de fora dos backups do dispositivo e são perdidos se o dispositivo for substituído sem outra cópia.</p>
+  <h3>Publicidade</h3>
+  <p>Na versão gratuita, o Google pode receber os dados de publicidade descritos na seção 6. Esses dados não incluem seus documentos nem as datas e os resultados lidos deles.</p>
+  <h3>Compras</h3>
+  <p>Os pagamentos são cobrados no seu ID Apple e processados pela Apple. A Apple recebe os dados de pagamento. Nós recebemos, no dispositivo, o resultado da compra por meio do StoreKit. Nós não recebemos o número do seu cartão.</p>
+  <h3>Mensagens que você nos envia</h3>
+  <p>Se você enviar um e-mail para <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>, recebemos tudo o que você colocar nessa mensagem. Não envie documentos de identidade, números de conta ou outros arquivos sensíveis, a menos que nós os tenhamos solicitado para resolver um problema específico e você escolha enviá-los. A caixa de entrada é fornecida pelo Google. Excluímos a mensagem dessa caixa de entrada, ou removemos as informações que identificam você, em até 24 meses após o encerramento da solicitação, a menos que um prazo maior seja exigido para cumprir uma obrigação legal ou para lidar com uma disputa. Uma cópia pode permanecer com o Google de acordo com as regras do próprio Google. Você pode pedir que excluamos uma mensagem de suporte antes desse prazo, e nós a excluiremos da caixa de entrada, a menos que a lei nos exija mantê-la. Se uma violação de uma mensagem que você nos enviou for provavelmente capaz de causar dano grave e a lei exigir notificação, notificaremos você e a autoridade que essa lei indicar.</p>
+
+  <h2 id="pt-ads">6. Publicidade, rastreamento e consentimento</h2>
+  <p>A versão gratuita exibe anúncios do Google AdMob: banners, anúncios identificados como “Anúncio” dentro das páginas, anúncios em tela cheia em pausas do fluxo, anúncios quando o app é aberto e vídeos premiados opcionais. Os vídeos premiados são iniciados por você. Assisti-los pode desbloquear um relatório detalhado ou uma exportação de pacote em vez de uma compra. O LoanSnug Pro remove os anúncios. Usuários do Pro não veem o aviso de rastreamento nem o formulário de consentimento para anúncios, porque o app não solicita anúncios para eles.</p>
+  <p>Para entregar, proteger, medir e, quando permitido, personalizar anúncios, o Google pode tratar:</p>
+  <ul>
+    <li>endereço IP e uma localização aproximada derivada dele;</li>
+    <li>identificadores do dispositivo e de publicidade, incluindo o Identificador para Anunciantes somente se você permitir o rastreamento;</li>
+    <li>interações com anúncios, diagnósticos e sinais de prevenção de fraude;</li>
+    <li>sua escolha de consentimento para anúncios.</li>
+  </ul>
+  <p>O app solicita a Transparência de Rastreamento de Apps antes do consentimento para anúncios, quando a Apple exige esse aviso. A frase do sistema diz que o identificador de publicidade é usado para exibir anúncios mais relevantes e medir sua eficácia. Se você permitir o rastreamento, o Google pode usar esse identificador para essas finalidades. Se você não permitir o rastreamento, o app não autoriza o uso do identificador de publicidade. Os anúncios ainda podem aparecer usando métodos mais limitados, incluindo anúncios contextuais e o SKAdNetwork da Apple, se a ferramenta de consentimento do Google indicar que anúncios podem ser solicitados. Quando um formulário de privacidade for exigido, o app solicita anúncios somente quando a User Messaging Platform do Google permitir.</p>
+  <p>Você pode alterar isso a qualquer momento:</p>
+  <ul>
+    <li>Ajustes do iOS → Privacidade e Segurança → Rastreamento, para o LoanSnug;</li>
+    <li>no app, Ajustes → Opções de Privacidade de Anúncios, quando essa linha for exibida;</li>
+    <li><a href="https://myadcenter.google.com" rel="noopener noreferrer">My Ad Center</a> do Google;</li>
+    <li>ou comprando o LoanSnug Pro, que remove os anúncios.</li>
+  </ul>
+  <p>Nós não vendemos seus documentos nem as informações contidas neles em troca de dinheiro. Não usamos o conteúdo dos documentos para escolher anúncios. Se você permitir anúncios personalizados, o Google e seus parceiros de publicidade podem usar identificadores do dispositivo e interações com anúncios para exibir anúncios em apps e sites. Algumas leis estaduais dos EUA tratam isso como “compartilhamento” para publicidade comportamental entre contextos, ou como “venda”, mesmo quando nenhum dinheiro é pago pelos dados. Recusar o rastreamento, usar as Opções de Privacidade de Anúncios ou comprar o Pro é a forma de você optar por não participar desse uso para publicidade. Nós não oferecemos incentivo financeiro para permitir o rastreamento. Recusar o rastreamento, recusar o formulário de consentimento para anúncios ou comprar o LoanSnug Pro é uma forma de optar por não participar da venda e do compartilhamento para publicidade comportamental entre contextos, em todos os locais que usam esses conceitos. Você não precisa de uma conta para optar por não participar.</p>
+  <p>As informações divulgadas pelo Google estão na <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Política de Privacidade do Google</a>, em <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">Como o Google usa informações de sites ou apps que usam seus serviços</a> e em <a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer">AdMob e a privacidade do usuário</a>.</p>
+
+  <h2 id="pt-permissions">7. Permissões do dispositivo</h2>
+  <table>
+    <tr><th>Permissão</th><th>Quando é usada</th><th>O que recebemos</th></tr>
+    <tr><td>Câmera</td><td>Somente quando você escaneia um documento.</td><td>Nada sai do dispositivo. O escaneamento é salvo no app.</td></tr>
+    <tr><td>Fotos</td><td>Você escolhe fotos no seletor do sistema. O app não pede acesso a toda a sua biblioteca.</td><td>Somente as fotos que você seleciona, salvas no app.</td></tr>
+    <tr><td>Arquivos</td><td>Você importa um arquivo que escolher.</td><td>Esse arquivo, salvo no app.</td></tr>
+    <tr><td>Face ID, Touch ID ou código</td><td>Somente se você ativar o Bloqueio do App.</td><td>Sucesso ou falha. Imagens e modelos biométricos ficam com o dispositivo. Nós nunca os recebemos.</td></tr>
+    <tr><td>Notificações</td><td>Se você permitir lembretes.</td><td>Nada é enviado para nós. Os lembretes são agendados no dispositivo. O texto deles não inclui seu nome, um número de conta nem um valor. Um lembrete de validade pode citar o tipo de documento.</td></tr>
+    <tr><td>Rastreamento</td><td>Versão gratuita, para que os anúncios possam ser medidos e tornados mais relevantes se você permitir.</td><td>Nós não recebemos o identificador de publicidade em um servidor nosso. O Google pode recebê-lo se você permitir o rastreamento.</td></tr>
+    <tr><td>Rede</td><td>Anúncios, a App Store e qualquer forma de compartilhamento que você escolher que precise de conexão.</td><td>Descrito nas seções 5 e 6. Organizar documentos não exige uma conta.</td></tr>
+  </table>
+
+  <h2 id="pt-bases">8. Finalidades e bases legais</h2>
+  <p>Quando o GDPR, o GDPR do Reino Unido ou uma lei semelhante se aplicar, nos baseamos nas seguintes bases para os dados pessoais que efetivamente tratamos. Os documentos no dispositivo que nunca recebemos são descritos acima para que você entenda o app; eles estão sob o seu controle no seu dispositivo.</p>
+  <table>
+    <tr><th>Finalidade</th><th>Base</th></tr>
+    <tr><td>Exibir o app, salvar seu trabalho no dispositivo e fornecer um recurso que você solicita</td><td>Contrato, para o serviço que você solicita. O tratamento no dispositivo permanece no dispositivo.</td></tr>
+    <tr><td>Anúncios personalizados e uso do identificador de publicidade</td><td>Consentimento. Você pode recusá-lo ou retirá-lo.</td></tr>
+    <tr><td>Entrega limitada de anúncios, segurança e prevenção de fraude quando o consentimento não for exigido</td><td>Interesses legítimos em operar com segurança uma versão gratuita, financiada por anúncios. Você pode se opor quando a lei permitir.</td></tr>
+    <tr><td>Lembretes opcionais, inclusão opcional em um backup do dispositivo, Bloqueio do App</td><td>Consentimento ou medidas que você toma no dispositivo. Você pode desativar cada um deles.</td></tr>
+    <tr><td>Ler e responder a um e-mail que você nos envia e mantê-lo quando a lei exigir</td><td>Contrato, interesses legítimos ou obrigação legal, dependendo da mensagem.</td></tr>
+    <tr><td>Compras</td><td>Contrato, executado pela Apple de acordo com os termos da Apple.</td></tr>
+  </table>
+  <p>Nós não tomamos, por meios automatizados, decisão que produza efeito jurídico ou igualmente significativo sobre um empréstimo. O app não decide se você se qualifica para crédito.</p>
+
+  <h2 id="pt-sensitive">9. Informações sensíveis</h2>
+  <p>Um arquivo que você importa pode conter informações que as leis de privacidade tratam como sensíveis: um identificador governamental, um número de conta completo, detalhes financeiros, detalhes fiscais ou a fotografia de um rosto em um documento de identidade. Esse conteúdo fica no arquivo no seu dispositivo. Nós não pedimos que você digite um número de Social Security ou outro número de identidade nacional, um número de conta bancária, um valor de renda, uma pontuação de crédito ou uma taxa de juros.</p>
+  <p>Nós não usamos esses arquivos para criar um perfil e não treinamos um modelo com eles. O Face ID, quando você ativa o Bloqueio do App, é tratado pelo sistema operacional.</p>
+  <p>O identificador de publicidade e os identificadores precisos usados para publicidade entre contextos podem ser informações pessoais “sensíveis” de acordo com algumas leis estaduais dos EUA. Nós não usamos esse identificador a menos que você permita o rastreamento. Você pode recusar.</p>
+
+  <h2 id="pt-retention">10. Por quanto tempo ficam e como excluir</h2>
+  <ul>
+    <li>Documentos, preparações, anotações, resultados no dispositivo e ajustes permanecem no dispositivo até você excluí-los ou até você excluir o app.</li>
+    <li>No app, Armazenamento pode excluir documentos. Excluir uma preparação remove essa preparação. Excluir o app remove os dados do app desse dispositivo.</li>
+    <li>Uma cópia pode permanecer em um backup do iCloud ou de computador feito enquanto “Incluir Documentos nos Backups do Dispositivo” estava ativado. Exclua esse backup pela Apple ou pelo seu computador se quiser que ele desapareça. Nós não podemos excluí-lo, porque não o mantemos.</li>
+    <li>O LoanSnug Pro pode ser restaurado a partir do seu ID Apple com Restaurar Compras. O desbloqueio pago de relatório detalhado e o crédito pago de exportação de pacote são armazenados para esse dispositivo. Eles não são restaurados pela Apple depois que você exclui o app, a menos que um backup do dispositivo restaure os dados do app. Os desbloqueios obtidos assistindo a anúncios são armazenados apenas no dispositivo e não são compras.</li>
+    <li>O Google mantém os dados de publicidade de acordo com as regras de retenção do Google. A Apple mantém os registros de compra de acordo com as regras da Apple. Nós não podemos excluir essas cópias por eles. Use os links do Google e da Apple nesta política para fazer uma solicitação a eles.</li>
+    <li>Os e-mails de suporte são mantidos apenas pelo tempo descrito na seção 5.</li>
+  </ul>
+  <p>Não há conta do LoanSnug para excluir. As regras de exclusão de conta que se aplicam a apps com contas não criam uma conta aqui.</p>
+
+  <h2 id="pt-security">11. Segurança</h2>
+  <p>Os arquivos de documentos são armazenados com proteção de arquivo completa, de modo que o iOS os mantém criptografados e indisponíveis enquanto o dispositivo está bloqueado. O Bloqueio do App é opcional e usa Face ID, Touch ID ou o código do dispositivo. Ocultar o conteúdo do app no seletor de apps vem ativado, a menos que você o desative. As senhas que você digita para um PDF não são salvas.</p>
+  <p>Nenhum método é perfeito. Você é responsável pelo código do seu dispositivo, por quem pode desbloquear o dispositivo e pelas pessoas com quem você compartilha um arquivo. Nós não podemos redefinir um código de dispositivo esquecido e não podemos recuperar um arquivo depois que ele é excluído, porque não mantemos uma cópia.</p>
+
+  <h2 id="pt-rights">12. Suas escolhas e direitos</h2>
+  <p>Dependendo de onde você mora, você pode ter o direito de saber, acessar, corrigir, excluir, receber uma cópia, restringir o tratamento ou se opor a ele, retirar o consentimento, optar por não participar da venda ou do compartilhamento para publicidade direcionada, optar por não participar de certos tipos de definição de perfil e recorrer de uma recusa. Você não sofrerá discriminação por exercer um direito de privacidade. Esses direitos não são absolutos. Uma lei pode limitá-los.</p>
+  <p>Como não recebemos seus documentos, as ferramentas diretas estão no dispositivo:</p>
+  <ul>
+    <li>acessar e obter uma cópia abrindo ou exportando o arquivo;</li>
+    <li>corrigir uma data, um nome ou anotações no app;</li>
+    <li>excluir um documento, uma preparação ou o app;</li>
+    <li>retirar o consentimento para rastreamento, anúncios, notificações, inclusão em backup ou Bloqueio do App nos ajustes descritos acima.</li>
+  </ul>
+  <p>Para dados pessoais que você nos enviou, envie um e-mail para <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Podemos precisar de informações suficientes para localizar a mensagem e podemos recusar uma solicitação que a lei não nos obrigue a atender. Confirmamos o recebimento de uma solicitação que possamos identificar sem demora indevida. Quando a sua lei definir um prazo, incluindo um prazo de 72 horas para uma solicitação válida de acordo com as normas vietnamitas, seguimos esse prazo. Quando a sua lei não definir um prazo mais curto, buscamos concluir a solicitação em até 30 dias. Prorrogamos esse prazo somente quando a lei permitir e informamos você se o fizermos.</p>
+  <p>Você pode usar um representante autorizado quando a sua lei permitir. Podemos pedir uma comprovação ao representante e podemos confirmar a solicitação com você.</p>
+
+  <h2 id="pt-us">13. Estados Unidos</h2>
+  <p>Esta seção é um aviso para residentes de estados com leis de privacidade do consumidor, incluindo Califórnia, Colorado, Connecticut, Virgínia, Utah, Texas, Oregon, Montana e outros estados que adotem regras semelhantes. Ela complementa o restante desta política.</p>
+  <table>
+    <tr><th>Categoria</th><th>O que acontece</th><th>Vendida ou compartilhada por nós?</th></tr>
+    <tr><td>Identificadores, como um endereço IP ou um identificador de publicidade</td><td>Tratados pelo Google quando a versão gratuita solicita um anúncio. O identificador de publicidade é usado somente se você permitir o rastreamento. Um código local de preparação permanece no dispositivo.</td><td>Nós não os vendemos por dinheiro. A publicidade personalizada pelo Google pode ser um “compartilhamento” ou uma “venda” de acordo com a lei estadual, se você permitir. Opte por não participar conforme descrito na seção 6.</td></tr>
+    <tr><td>Informações comerciais</td><td>A Apple processa o pagamento. O app armazena o desbloqueio no dispositivo.</td><td>Não.</td></tr>
+    <tr><td>Atividade na internet ou na rede</td><td>Interações com anúncios e diagnósticos podem ser tratados pelo Google.</td><td>Mesma opção de não participação dos identificadores.</td></tr>
+    <tr><td>Geolocalização aproximada</td><td>O Google pode derivar uma localização aproximada a partir de um endereço IP para entregar e medir anúncios. O app não usa GPS para isso.</td><td>Mesma opção de não participação dos identificadores.</td></tr>
+    <tr><td>Conteúdo do cliente que você importa, incluindo documentos financeiros, de identidade e de emprego; informações de áudio, visuais ou semelhantes em um escaneamento; informações profissionais em uma carta que você importa</td><td>Armazenado no dispositivo. Não transmitido para nós.</td><td>Não.</td></tr>
+    <tr><td>Informações pessoais sensíveis nesses arquivos e o identificador de publicidade se um estado o tratar como sensível</td><td>O conteúdo dos arquivos permanece no dispositivo. O identificador de publicidade é usado somente com a permissão de rastreamento.</td><td>Nós não vendemos o conteúdo dos arquivos. Opte por não participar do uso do identificador de publicidade recusando o rastreamento.</td></tr>
+    <tr><td>Inferências</td><td>Nós não criamos perfis sobre seu crédito, saúde ou preferências a partir dos seus documentos.</td><td>Não.</td></tr>
+  </table>
+  <p>Nós não usamos nem divulgamos informações pessoais sensíveis para finalidades que deem aos residentes da Califórnia um direito separado de “limitar o uso de informações pessoais sensíveis” além da opção de não participação em publicidade acima. Nós não compartilhamos informações pessoais com terceiros para o marketing direto próprio deles de uma forma que acione a divulgação Shine the Light da Califórnia. Nós não vendemos nem compartilhamos, com conhecimento, informações pessoais de pessoas com menos de 16 anos.</p>
+  <p>Os residentes da Califórnia podem solicitar acesso às informações pessoais que coletamos, ou a exclusão delas, e podem corrigir informações pessoais imprecisas. Como não coletamos o conteúdo dos documentos, essas solicitações são tratadas conforme descrito na seção 12. Esta política é o nosso aviso no momento da coleta.</p>
+
+  <h2 id="pt-eu">14. EEE, Reino Unido e Suíça</h2>
+  <p>Você pode nos pedir que cumpramos os direitos da seção 12, incluindo o direito de apresentar uma reclamação a uma autoridade de supervisão. Uma lista de autoridades do EEE é publicada pelo <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" rel="noopener noreferrer">Comitê Europeu para a Proteção de Dados</a>. No Reino Unido, a autoridade é o <a href="https://ico.org.uk" rel="noopener noreferrer">Information Commissioner’s Office</a>. Na Suíça, é o Encarregado Federal da Proteção de Dados e da Transparência.</p>
+  <p>Você pode retirar o consentimento a qualquer momento. A retirada não afeta o tratamento que era lícito antes da retirada. Você pode se opor ao tratamento baseado em interesses legítimos. Quando nos baseamos no consentimento para anúncios personalizados, recusar o consentimento não impede você de usar as ferramentas de documentos. Isso pode mudar se anúncios personalizados, ou quaisquer anúncios, são exibidos.</p>
+  <p>Se mais tarde nomearmos um representante na UE ou no Reino Unido, indicaremos o nome e os dados de contato dele na seção 1.</p>
+
+  <h2 id="pt-vn">15. Vietnã</h2>
+  <p>Se a lei vietnamita de dados pessoais se aplicar ao tratamento que realizamos, incluindo a Lei de Proteção de Dados Pessoais e as normas que a regulamentam, esta seção é para você. É também por isso que esta política é publicada em vietnamita.</p>
+  <p>Os arquivos que você mantém no app podem ser dados pessoais sensíveis, como dados de documentos de identidade e dados financeiros. Eles são tratados no seu dispositivo para que você possa organizá-los. Nós não coletamos esses arquivos, não os transferimos para fora do Vietnã e não os transferimos para um credor. Uma transferência só ocorre se você mesmo exportar ou compartilhar o arquivo.</p>
+  <p>Os dados de publicidade descritos na seção 6 podem ser tratados pelo Google fora do Vietnã quando a versão gratuita exibe um anúncio. Esse tratamento segue a sua escolha de rastreamento e a sua escolha de consentimento para anúncios. Você pode recusar. O LoanSnug Pro não solicita anúncios. Esta seção não declara que uma avaliação ou um registro de transferência transfronteiriça foi concluído.</p>
+  <p>Você pode pedir para saber, consentir ou retirar o consentimento, acessar, corrigir, excluir, restringir e se opor, e pode reclamar à autoridade responsável pela proteção de dados pessoais no Vietnã. Entre em contato primeiro conosco em <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Responderemos dentro do prazo que a lei vietnamita exige para uma solicitação válida, incluindo em até 72 horas quando esse prazo se aplicar.</p>
+
+  <h2 id="pt-indonesia">16. Indonésia</h2>
+  <p>Se a lei indonésia de dados pessoais se aplicar ao tratamento que realizamos, incluindo a Lei nº 27 de 2022 sobre Proteção de Dados Pessoais e as normas que a regulamentam, esta seção é para você. É também por isso que esta política é publicada em indonésio. O texto em indonésio é uma tradução para facilitar a leitura. Se ele for diferente deste texto em inglês, este texto em inglês prevalece, exceto quando uma lei obrigatória exigir um resultado diferente.</p>
+  <p>Os arquivos que você mantém no app podem ser dados pessoais específicos, como dados de documentos de identidade e dados financeiros. Eles são tratados no seu dispositivo para que você possa organizá-los. Nós não coletamos esses arquivos, não os transferimos para fora da Indonésia e não os transferimos para um credor. Uma transferência de um arquivo só ocorre se você mesmo exportá-lo ou compartilhá-lo.</p>
+  <p>Os dados de publicidade descritos na seção 6 podem ser tratados pelo Google fora da Indonésia quando a versão gratuita solicita um anúncio. Esse tratamento segue a sua escolha de rastreamento e a sua escolha de consentimento para anúncios. Você pode recusar. O LoanSnug Pro não solicita anúncios. Esta seção não declara que uma avaliação ou um registro de transferência transfronteiriça foi concluído.</p>
+  <p>Você pode pedir para ser informado, para acessar, corrigir, excluir, retirar o consentimento, se opor, adiar ou limitar o tratamento e obter uma cópia quando a lei conceder esse direito. Você também pode reclamar à autoridade responsável pela proteção de dados pessoais na Indonésia e buscar uma reparação que a lei permita. Entre em contato primeiro conosco em <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Respondemos dentro do prazo que a lei indonésia exige para uma solicitação válida. Esta página não indica um encarregado de proteção de dados para a Indonésia.</p>
+
+  <h2 id="pt-other">17. Outras regiões</h2>
+  <p>Se você mora no Canadá (incluindo de acordo com a lei federal ou a lei de privacidade de Quebec), no Brasil, no México, na Argentina, no Chile, na Austrália, na Nova Zelândia, no Japão, na Coreia do Sul, em Singapura, na Tailândia, na Índia, nas Filipinas, na Malásia, em Israel, na Turquia, nos Emirados Árabes Unidos, na Arábia Saudita, na África do Sul, na Nigéria, no Quênia ou em qualquer outro lugar com uma lei de privacidade, você pode usar as opções da seção 12. A Indonésia é descrita na seção 16. Qualquer direito local mais forte, prazo mais curto ou autoridade local continua se aplicando. Páginas úteis de autoridades incluem o <a href="https://www.priv.gc.ca" rel="noopener noreferrer">Office of the Privacy Commissioner of Canada</a>, a <a href="https://www.gov.br/anpd" rel="noopener noreferrer">ANPD</a> do Brasil e o <a href="https://www.oaic.gov.au" rel="noopener noreferrer">OAIC</a> da Austrália.</p>
+  <p>Na China continental, os documentos continuam no dispositivo e não são enviados para nós. Se uma lei chinesa exigir um consentimento separado ou uma etapa local antes de dados de publicidade serem tratados fora da China continental, seguiremos essa exigência, o que pode significar que o app não solicita anúncios. Você também pode recusar o rastreamento ou usar o LoanSnug Pro.</p>
+  <p>Nós não nomeamos um representante local, um encarregado de proteção de dados nem um responsável pela informação, e não indicamos um número de registro, a menos que a seção 1 diga o contrário. Esta política não afirma que um registro exigido por um país específico já foi feito. Se uma lei exigir essa etapa antes de o app ser oferecido lá, o vendedor a concluirá, ou deixará de oferecer o app lá, antes de se basear nesta política nesse local.</p>
+
+  <h2 id="pt-children">18. Crianças</h2>
+  <p>O LoanSnug é uma ferramenta para preparar documentos de empréstimo. Ele se destina a adultos. Não é direcionado a crianças com menos de 13 anos, ou com menos de 16 anos quando essa for a idade relevante, e não coletamos, com conhecimento, informações pessoais delas. As ferramentas de publicidade são configuradas partindo do princípio de que o usuário não é uma criança.</p>
+  <p>Se você tem menos de 18 anos, ou menos que a maioridade onde mora, não use o app. Se você acredita que uma criança nos enviou informações pessoais, envie um e-mail para <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> e nós as excluiremos.</p>
+
+  <h2 id="pt-transfers">19. Transferências internacionais</h2>
+  <p>Nós não operamos servidores que recebam seus documentos, portanto não transferimos esses documentos através de fronteiras.</p>
+  <p>O Google e a Apple podem tratar dados de publicidade, dados de compra e backups do dispositivo nos Estados Unidos e em outros países. As salvaguardas deles podem incluir decisões de adequação, cláusulas contratuais padrão, o Adendo de Transferência Internacional de Dados do Reino Unido e instrumentos semelhantes que eles oferecem. As políticas de privacidade deles, indicadas acima e na <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Política de Privacidade da Apple</a>, descrevem essas transferências. Uma mensagem enviada para <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a> é tratada pelo Google, que fornece essa caixa de entrada, e pode ser armazenada fora do seu país. Esta política não declara que uma avaliação ou um registro de transferência foi concluído para todos os países onde o app pode ser instalado. Quando a sua lei exigir consentimento separado antes de dados de publicidade saírem do seu país, recuse o rastreamento e o consentimento para anúncios. O LoanSnug Pro não solicita anúncios, portanto não inicia essa transferência.</p>
+
+  <h2 id="pt-page">20. Esta página da web</h2>
+  <p>Esta página não exibe anúncios e não usa uma ferramenta de análise. Ela não define um cookie de rastreamento. Se você trocar de idioma, a página armazena <code>en</code>, <code>vi</code>, <code>id</code>, <code>th</code>, <code>ar</code>, <code>es</code> ou <code>pt</code> no armazenamento local do seu dispositivo para poder abrir nesse idioma na próxima vez. Esse valor registra apenas a escolha de idioma. É a única coisa que esta página armazena. Bloquear o armazenamento local não bloqueia a página; cada idioma simplesmente estará disponível sem uma escolha salva.</p>
+
+  <h2 id="pt-changes">21. Alterações</h2>
+  <p>Se alterarmos esta política, atualizaremos a data no topo e publicaremos a nova versão neste endereço. Como não há conta, não podemos enviar e-mail a todos os usuários. A tela Privacidade do app tem um link para esta página quando um link está configurado. Quando um novo uso precisar de consentimento, pediremos antes desse uso. Quando uma lei exigir aviso antes de uma alteração entrar em vigor, a nova data dará esse aviso.</p>
+
+  <h2 id="pt-contact">22. Contato e reclamações</h2>
+  <p>Envie um e-mail para <a href="mailto:yumiao.dev@gmail.com">yumiao.dev@gmail.com</a>. Descreva o direito que você deseja exercer e o país onde você mora. Um endereço postal, se a página do app na App Store exibir um para este vendedor, também pode ser usado. Você também pode reclamar à autoridade indicada para a sua região nesta política e pode apresentar uma ação onde a lei permitir, incluindo perante os tribunais do local da sua residência quando uma lei de defesa do consumidor lhe der esse direito.</p>
+  <p>Os Termos de Uso explicam a licença, as compras e os limites do que o app é. Eles não reduzem os direitos que esta política lhe dá de acordo com uma lei de privacidade obrigatória.</p>
+</div>
+
 </main>
 
 <script>
@@ -870,9 +1801,14 @@
     var titles = {
       en: "Privacy Policy · LoanSnug",
       vi: "Chính sách quyền riêng tư · LoanSnug",
-      id: "Kebijakan Privasi · LoanSnug"
+      id: "Kebijakan Privasi · LoanSnug",
+      th: "นโยบายความเป็นส่วนตัว · LoanSnug",
+      ar: "سياسة الخصوصية · LoanSnug",
+      es: "Política de privacidad · LoanSnug",
+      pt: "Política de Privacidade · LoanSnug"
     };
-    document.documentElement.lang = lang;
+    var langTags = { es: "es-MX", pt: "pt-BR" };
+    document.documentElement.lang = langTags[lang] || lang;
     document.title = titles[lang] || titles.en;
     document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === lang ? "true" : "false");
